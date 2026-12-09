@@ -2697,3 +2697,137 @@
     align-self: center !important;
     margin-bottom: 0 !important;
 }
+/* ==========================================
+   HUWD · SIMPLE STORY
+   Tablilla de rol minimalista
+   ========================================== */
+
+.huwd-object.huwd-object--simple {
+    --simple-accent: var(--campus-post-group, var(--season-primary));
+    --simple-ink: var(--campus-post-ink, var(--campus-contrast));
+
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 0;
+    background: var(--campus-surface);
+    border: 1px solid var(--campus-border);
+    border-radius: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* 01. CABECERA Y TÍTULO */
+
+.huwd-object--simple .huwd-simple__header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 18px 25px;
+    background: var(--simple-accent);
+    color: var(--simple-ink);
+}
+
+.huwd-object--simple .huwd-simple__header i {
+    font-size: 15px;
+    color: inherit;
+    flex-shrink: 0;
+}
+
+.huwd-object--simple .huwd-simple__title {
+    font-family: var(--campus-mono-font);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: inherit;
+}
+
+/* 02. CUERPO DEL ROL */
+
+.huwd-object--simple .huwd-simple__body {
+    padding: 30px;
+    background: var(--campus-surface);
+    color: var(--campus-text);
+    font-family: Verdana, Geneva, sans-serif !important;
+    font-size: 10px !important;
+    line-height: 1.85;
+    text-align: justify;
+    overflow-wrap: break-word;
+}
+
+.huwd-object--simple .huwd-simple__body p {
+    margin: 0 0 15px;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit;
+}
+
+.huwd-object--simple .huwd-simple__body p:last-child {
+    margin-bottom: 0;
+}
+
+.huwd-object--simple .huwd-simple__body b,
+.huwd-object--simple .huwd-simple__body strong {
+    color: var(--simple-accent);
+}
+
+.huwd-object--simple .huwd-simple__body a {
+    color: var(--simple-accent);
+}
+
+/* 03. PIE CON LOS DATOS DEL ROL */
+
+.huwd-object--simple .huwd-simple__footer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: color-mix(
+        in srgb,
+        var(--simple-accent) 12%,
+        var(--campus-surface)
+    );
+    border-top: 1px solid var(--campus-border);
+}
+
+.huwd-object--simple .huwd-simple__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 15px 10px;
+    font-family: var(--campus-mono-font);
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--campus-text);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.huwd-object--simple .huwd-simple__item:not(:last-child) {
+    border-right: 1px solid var(--campus-border);
+}
+
+.huwd-object--simple .huwd-simple__item i {
+    font-size: 12px;
+    color: var(--simple-accent);
+    flex-shrink: 0;
+}
+
+.huwd-object--simple .huwd-simple__value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* 04. ENLACES Y MENCIONES */
+
+.huwd-object--simple .huwd-simple__value a,
+.huwd-object--simple .huwd-simple__value a span {
+    color: var(--campus-text) !important;
+}
+
+.huwd-object--simple .huwd-simple__value a:hover {
+    text-decoration: underline;
+}
