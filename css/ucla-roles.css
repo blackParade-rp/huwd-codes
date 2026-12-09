@@ -2484,3 +2484,112 @@
     font-size: 28px;
     line-height: 1;
 }
+/* ==========================================
+   WANTED · Rediseño del cartel de búsqueda
+   ========================================== */
+
+.huwd-object--wanted .huwd-object__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "brand detail"
+        "title icon";
+    align-items: center;
+    gap: 18px 20px;
+    padding: 22px 25px;
+    min-height: 0;
+    text-align: left;
+    background: color-mix(
+        in srgb,
+        var(--obj-accent) 8%,
+        var(--campus-surface)
+    );
+}
+
+/* Texto superior DEAD OR ALIVE */
+
+.huwd-object--wanted .huwd-object__brand {
+    grid-area: brand;
+    margin: 0;
+    padding: 0;
+    font-family: var(--campus-mono-font);
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 1.5;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--obj-accent);
+}
+
+/* Sello de búsqueda WANTED */
+
+.huwd-object--wanted .huwd-object__detail {
+    grid-area: detail;
+    justify-self: end;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 5px 12px;
+    border: 4px double var(--obj-accent);
+    border-radius: 0;
+    background: transparent;
+    color: var(--obj-accent);
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.2;
+    letter-spacing: 3px;
+    text-align: center;
+    transform: rotate(-5deg);
+}
+
+/* Título principal del rol */
+
+.huwd-object--wanted .huwd-object__title {
+    grid-area: title;
+    margin: 0;
+    padding: 16px 0 0;
+    border-top: 1px dashed var(--obj-accent);
+    font-size: 38px;
+    line-height: 1.2;
+    text-align: left;
+    color: var(--obj-accent);
+    overflow-wrap: anywhere;
+}
+
+/* Subtítulo decorativo */
+
+.huwd-object--wanted .huwd-object__title::after {
+    content: "Case file · Suspect identification";
+    display: block;
+    margin-top: 10px;
+    font-family: var(--campus-mono-font);
+    font-size: 8px;
+    font-weight: normal;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--campus-muted);
+}
+
+/* Icono de identificación */
+
+.huwd-object--wanted .huwd-object__icon {
+    grid-area: icon;
+    position: static;
+    float: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--obj-accent);
+    font-size: 42px;
+    line-height: 1;
+}
