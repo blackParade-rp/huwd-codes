@@ -2575,6 +2575,8 @@
 
 /* Icono de identificación */
 
+/* Icono de identificación */
+
 .huwd-object--wanted .huwd-object__icon {
     grid-area: icon;
     position: static;
@@ -2582,6 +2584,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    justify-self: center;
+    align-self: center;
     width: 65px;
     height: 65px;
     margin: 0;
