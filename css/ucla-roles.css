@@ -2079,6 +2079,8 @@
 }
 
 .huwd-object--calendar .huwd-object__meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     background: var(--campus-surface);
     border-top: 2px dashed var(--obj-accent);
 }
