@@ -2611,3 +2611,31 @@
     font-family: Verdana, Geneva, sans-serif !important;
     font-size: 10px !important;
 }
+/* ==========================================
+   HUWD · VISIBILIDAD DE LAS MENCIONES
+   Dentro de los datos de las tablillas de rol
+   ========================================== */
+
+.huwd-role__meta a,
+.huwd-role__meta a span,
+.huwd-role__meta a strong,
+.huwd-story__info a,
+.huwd-story__info a span,
+.huwd-story__info a strong,
+.huwd-object__meta a,
+.huwd-object__meta a span,
+.huwd-object__meta a strong {
+    color: inherit !important;
+    background-color: transparent !important;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Efecto al pasar el ratón sobre la mención */
+
+.huwd-role__meta a:hover,
+.huwd-story__info a:hover,
+.huwd-object__meta a:hover {
+    color: inherit !important;
+    text-decoration: underline !important;
+}
