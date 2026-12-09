@@ -469,3 +469,26 @@ html[data-campus-theme="dark"]
 .campus-profile .huwd-contact-fa {
   color: var(--season-primary);
 }
+/* ==========================================
+   HUWD · CORRECCIÓN DEL DOBLE SCROLL EN CODE
+   ========================================== */
+
+/* El contenedor exterior no tendrá scroll */
+.campus-post-card .codebox,
+.campus-post-card .codebox > dd,
+.campus-post-card .codebox pre {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+/* Único contenedor con desplazamiento */
+.campus-post-card .codebox code {
+    display: block !important;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto !important;
+    max-height: 250px !important;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+}
