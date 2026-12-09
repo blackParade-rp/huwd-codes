@@ -2240,3 +2240,119 @@
     padding: 0;
     border: 0;
 }
+/* ==========================================
+   DELIVERY · Rediseño de la cabecera
+   ========================================== */
+
+.huwd-object--delivery .huwd-object__head {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr) 100px;
+    grid-template-areas:
+        "brand brand brand"
+        "icon title barcode";
+    align-items: center;
+    gap: 20px 15px;
+    padding: 0 20px 25px;
+    overflow: hidden;
+}
+
+/* Franja superior de envío */
+
+.huwd-object--delivery .huwd-object__brand {
+    grid-area: brand;
+    background: var(--obj-accent);
+    color: var(--campus-post-ink, var(--campus-contrast));
+    padding: 14px 20px;
+    margin: 0 -20px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 0;
+}
+
+/* Icono del paquete */
+
+.huwd-object--delivery .huwd-object__icon {
+    grid-area: icon;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    box-sizing: border-box;
+    border: 1px solid var(--obj-accent);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--obj-accent);
+    font-size: 30px;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+    float: none;
+    position: static;
+}
+
+/* Título principal */
+
+.huwd-object--delivery .huwd-object__title {
+    grid-area: title;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    font-size: 36px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+/* Pequeño texto bajo el título */
+
+.huwd-object--delivery .huwd-object__title::after {
+    content: "Handle with care";
+    display: block;
+    margin-top: 8px;
+    font-family: var(--campus-mono-font);
+    font-size: 8px;
+    font-weight: normal;
+    line-height: 1.5;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--campus-muted);
+}
+
+/* Código de barras */
+
+.huwd-object--delivery .huwd-object__barcode {
+    grid-area: barcode;
+    position: relative;
+    width: 100px;
+    height: 42px;
+    margin: 0 0 14px;
+    padding: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--obj-accent) 0px,
+        var(--obj-accent) 2px,
+        transparent 2px,
+        transparent 4px,
+        var(--obj-accent) 4px,
+        var(--obj-accent) 5px,
+        transparent 5px,
+        transparent 8px
+    );
+}
+
+/* Referencia bajo el código de barras */
+
+.huwd-object--delivery .huwd-object__barcode::after {
+    content: "HUWD · 90210";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    margin-top: 5px;
+    text-align: center;
+    font-family: var(--campus-mono-font);
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--obj-accent);
+}
