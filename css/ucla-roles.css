@@ -2139,3 +2139,22 @@
 .huwd-object--wanted .huwd-object__head { background:var(--obj-soft); }
 .huwd-object--wanted .huwd-object__detail { font:bold 54px/1.1 Georgia,serif; letter-spacing:5px; color:var(--obj-accent); }
 .huwd-object--wanted .huwd-object__foot { border-top:3px double var(--obj-accent); }
+
+/* ==========================================
+   MENU · Corrección de bordes del menú
+   ========================================== */
+
+.huwd-object--menu .huwd-object__meta {
+    border: 1px solid var(--campus-border);
+}
+
+.huwd-object--menu .huwd-object__meta > div {
+    border-left: none !important;
+    border-right: none !important;
+    border-top: none !important;
+    border-bottom: 1px dotted var(--campus-border);
+}
+
+.huwd-object--menu .huwd-object__meta > div:last-child {
+    border-bottom: none;
+}
