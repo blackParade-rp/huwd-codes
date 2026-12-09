@@ -1672,7 +1672,398 @@
 .huwd-story__access > br {
     display: none !important;
 }
+/* ==================================================
+   HUWD · ROLE TEMPLATES
+   CUARTA COLECCIÓN · MODELOS 21-32
+   ================================================== */
 
+/* ==================================================
+   ESTRUCTURA GENERAL
+   ================================================== */
+
+.huwd-object {
+    --obj-accent: var(--campus-post-group, var(--season-primary, #2774AE));
+    --obj-ink: var(--campus-post-ink, var(--campus-contrast, #ffffff));
+    --obj-soft: color-mix(in srgb, var(--obj-accent) 12%, var(--campus-surface));
+    --obj-medium: color-mix(in srgb, var(--obj-accent) 25%, var(--campus-surface));
+
+    width: 650px;
+    max-width: 100%;
+    margin: 20px auto;
+    background: var(--campus-surface);
+    color: var(--campus-text);
+    border: 1px solid var(--campus-border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-sizing: border-box;
+    font-family: var(--campus-body-font, Verdana, sans-serif);
+    font-size: 11px;
+    line-height: 1.85;
+    text-align: left;
+}
+
+.huwd-object *,
+.huwd-object *::before,
+.huwd-object *::after {
+    box-sizing: border-box;
+}
+
+/* Cabecera */
+
+.huwd-object__head {
+    position: relative;
+    padding: 24px;
+    background: var(--obj-soft);
+    text-align: center;
+}
+
+.huwd-object__brand {
+    font-family: var(--campus-mono-font, monospace);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--obj-accent);
+}
+
+.huwd-object__icon {
+    margin: 15px 0;
+    font-size: 38px;
+    line-height: 1.2;
+    color: var(--obj-accent);
+}
+
+.huwd-object__title {
+    margin: 10px 0;
+    font-family: var(--campus-title-font, "Back to Black", cursive);
+    font-size: 38px;
+    font-weight: normal;
+    line-height: 1.25;
+    color: var(--obj-accent);
+    overflow-wrap: anywhere;
+}
+
+.huwd-object__subtitle {
+    font-family: var(--campus-mono-font, monospace);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--campus-muted);
+}
+
+.huwd-object__detail {
+    margin: 10px 0;
+    font-family: var(--campus-mono-font, monospace);
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--obj-accent);
+}
+
+/* Información del rol */
+
+.huwd-object__meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--obj-soft);
+    border-top: 1px solid var(--campus-border);
+    border-bottom: 1px solid var(--campus-border);
+}
+
+.huwd-object__meta > div {
+    min-width: 0;
+    padding: 12px 18px;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.huwd-object__meta > div + div {
+    border-left: 1px solid var(--campus-border);
+}
+
+.huwd-object__label {
+    display: block;
+    margin-bottom: 5px;
+    font-family: var(--campus-mono-font, monospace);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--obj-accent);
+}
+
+.huwd-object__value {
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--campus-text);
+}
+
+/* Cuerpo del rol */
+
+.huwd-object__body {
+    padding: 30px;
+    background: var(--campus-surface);
+    color: var(--campus-text);
+    font-size: 11px;
+    line-height: 1.85;
+    text-align: justify;
+    overflow-wrap: anywhere;
+}
+
+.huwd-object__body p {
+    margin: 0 0 15px;
+}
+
+.huwd-object__body p:last-child {
+    margin-bottom: 0;
+}
+
+.huwd-object__body b,
+.huwd-object__body strong,
+.huwd-object__body a {
+    color: var(--obj-accent);
+}
+
+.huwd-object__body img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Pie de la tablilla */
+
+.huwd-object__foot {
+    padding: 12px 20px;
+    background: var(--obj-soft);
+    border-top: 1px solid var(--campus-border);
+    color: var(--obj-accent);
+    font-family: var(--campus-mono-font, monospace);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* ==================================================
+   21 · CLAPPERBOARD
+   Claqueta cinematográfica
+   ================================================== */
+
+.huwd-object--clapper {
+    border-radius: 5px;
+}
+
+.huwd-object--clapper .huwd-object__head {
+    padding-top: 48px;
+    background: var(--obj-soft);
+    text-align: left;
+}
+
+.huwd-object--clapper .huwd-object__head::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #15171b 0 24px,
+        var(--obj-accent) 24px 48px
+    );
+    border-bottom: 3px solid #15171b;
+}
+
+.huwd-object--clapper .huwd-object__icon {
+    float: right;
+    margin: 5px 0 10px 20px;
+    font-size: 45px;
+}
+
+.huwd-object--clapper .huwd-object__title {
+    margin: 15px 0;
+}
+
+.huwd-object--clapper .huwd-object__meta {
+    clear: both;
+    background: var(--obj-accent);
+    color: var(--obj-ink);
+}
+
+.huwd-object--clapper .huwd-object__label,
+.huwd-object--clapper .huwd-object__value {
+    color: inherit;
+}
+
+.huwd-object--clapper .huwd-object__foot {
+    background: #15171b;
+    color: #ffffff;
+    letter-spacing: 3px;
+}
+
+/* ==================================================
+   22 · STUDENT ID
+   Carné universitario
+   ================================================== */
+
+.huwd-object--student .huwd-object__head,
+.huwd-object--studentid .huwd-object__head,
+.huwd-object--student-id .huwd-object__head,
+.huwd-object--id .huwd-object__head {
+    text-align: left;
+    min-height: 170px;
+}
+
+.huwd-object--student .huwd-object__brand,
+.huwd-object--studentid .huwd-object__brand,
+.huwd-object--student-id .huwd-object__brand,
+.huwd-object--id .huwd-object__brand {
+    margin: -24px -24px 20px;
+    padding: 12px 24px;
+    background: var(--obj-accent);
+    color: var(--obj-ink);
+}
+
+.huwd-object--student .huwd-object__icon,
+.huwd-object--studentid .huwd-object__icon,
+.huwd-object--student-id .huwd-object__icon,
+.huwd-object--id .huwd-object__icon {
+    display: grid;
+    place-items: center;
+    float: left;
+    width: 85px;
+    height: 85px;
+    margin: 0 20px 15px 0;
+    border: 1px solid var(--obj-accent);
+    border-radius: 8px;
+    background: var(--campus-surface);
+    font-size: 36px;
+}
+
+.huwd-object--student .huwd-object__meta,
+.huwd-object--studentid .huwd-object__meta,
+.huwd-object--student-id .huwd-object__meta,
+.huwd-object--id .huwd-object__meta {
+    clear: both;
+    background: var(--obj-medium);
+}
+
+/* ==================================================
+   23 · PRESCRIPTION
+   Receta médica
+   ================================================== */
+
+.huwd-object--prescription {
+    border-radius: 2px;
+    border-top: 5px solid var(--obj-accent);
+}
+
+.huwd-object--prescription .huwd-object__head {
+    text-align: left;
+    background: var(--campus-surface);
+}
+
+.huwd-object--prescription .huwd-object__icon {
+    float: right;
+    margin: 0 0 10px 15px;
+    font-size: 42px;
+}
+
+.huwd-object--prescription .huwd-object__brand {
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--obj-accent);
+}
+
+.huwd-object--prescription .huwd-object__meta {
+    display: block;
+    background: var(--campus-surface);
+    margin: 0 24px;
+}
+
+.huwd-object--prescription .huwd-object__meta > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-left: 0;
+    border-bottom: 1px dotted var(--campus-border);
+}
+
+.huwd-object--prescription .huwd-object__label {
+    margin: 0;
+    min-width: 75px;
+}
+
+.huwd-object--prescription .huwd-object__body::before {
+    content: "℞";
+    display: block;
+    margin-bottom: 15px;
+    color: var(--obj-accent);
+    font: 45px/1 Georgia, serif;
+}
+
+.huwd-object--prescription .huwd-object__foot {
+    background: var(--campus-surface);
+    font-family: var(--campus-title-font);
+    font-size: 23px;
+    font-weight: normal;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: right;
+}
+
+/* ==================================================
+   24 · CALENDAR
+   Hoja de calendario
+   ================================================== */
+
+.huwd-object--calendar {
+    border-radius: 6px;
+}
+
+.huwd-object--calendar .huwd-object__head {
+    padding-top: 0;
+}
+
+.huwd-object--calendar .huwd-object__brand {
+    margin: 0 -24px 20px;
+    padding: 14px 20px;
+    background: var(--obj-accent);
+    color: var(--obj-ink);
+    letter-spacing: 3px;
+}
+
+.huwd-object--calendar .huwd-object__detail {
+    font-family: var(--campus-mono-font, monospace);
+    font-size: 65px;
+    line-height: 1.1;
+    font-weight: bold;
+    color: var(--obj-accent);
+}
+
+.huwd-object--calendar .huwd-object__icon {
+    font-size: 28px;
+}
+
+.huwd-object--calendar .huwd-object__title {
+    margin: 15px 0;
+}
+
+.huwd-object--calendar .huwd-object__meta {
+    background: var(--campus-surface);
+    border-top: 2px dashed var(--obj-accent);
+}
+
+/* ==================================================
+   COMPATIBILIDAD CON FOROACTIVO
+   ================================================== */
+
+.huwd-object > br,
+.huwd-object__head > br,
+.huwd-object__meta > br,
+.huwd-object__route > br,
+.huwd-object__call-buttons > br {
+    display: none !important;
+}
 .huwd-object--calendar .huwd-object__foot { border-top:2px dashed var(--obj-accent); }
 /* 25 · Menú */
 .huwd-object--menu { border:5px double var(--obj-accent); border-radius:0; }
