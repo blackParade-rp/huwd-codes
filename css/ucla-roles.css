@@ -1962,10 +1962,40 @@
     background: var(--campus-surface);
 }
 
+/* ==========================================
+   PRESCRIPTION · Alineación del título e icono
+   ========================================== */
+
+.huwd-object--prescription .huwd-object__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 20px;
+    row-gap: 12px;
+}
+
+.huwd-object--prescription .huwd-object__brand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+.huwd-object--prescription .huwd-object__title {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+}
+
 .huwd-object--prescription .huwd-object__icon {
-    float: right;
-    margin: 0 0 10px 15px;
+    grid-column: 2;
+    grid-row: 2;
+    float: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    margin: 0;
     font-size: 42px;
+    line-height: 1;
 }
 
 .huwd-object--prescription .huwd-object__brand {
