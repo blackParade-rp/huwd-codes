@@ -555,3 +555,1061 @@
         padding: 12px 17px;
     }
 }
+
+/* ==================================================
+   HUWD · ROLE TEMPLATES
+   SEGUNDA COLECCIÓN
+   ================================================== */
+
+
+/* ==================================================
+   01 · ESTRUCTURA GENERAL
+   ================================================== */
+
+.huwd-story {
+    --story-accent: var(--campus-post-group, var(--season-primary, #2774AE));
+    --story-ink: var(--campus-post-ink, var(--campus-contrast, #ffffff));
+    --story-soft: color-mix(in srgb, var(--story-accent) 12%, var(--campus-surface));
+    --story-medium: color-mix(in srgb, var(--story-accent) 25%, var(--campus-surface));
+
+    width: 650px;
+    max-width: 100%;
+    margin: 20px auto;
+    background: var(--campus-surface);
+    color: var(--campus-text);
+    border: 1px solid var(--campus-border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: var(--campus-body-font);
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.huwd-story *,
+.huwd-story *::before,
+.huwd-story *::after {
+    box-sizing: border-box;
+}
+
+.huwd-story__header {
+    position: relative;
+}
+
+.huwd-story__heading {
+    min-width: 0;
+}
+
+.huwd-story__eyebrow {
+    display: block;
+    font-family: var(--campus-mono-font);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--story-accent);
+}
+
+.huwd-story__title {
+    font-family: var(--campus-title-font);
+    font-size: 38px;
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--story-accent);
+    overflow-wrap: anywhere;
+}
+
+.huwd-story__subtitle {
+    margin-top: 8px;
+    font-family: var(--campus-mono-font);
+    font-size: 9px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--campus-muted);
+}
+
+
+/* ==================================================
+   02 · INFORMACIÓN DEL ROL
+   ================================================== */
+
+.huwd-story__info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--story-accent);
+    color: var(--story-ink);
+}
+
+.huwd-story__info-item {
+    padding: 12px 18px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.huwd-story__info-item + .huwd-story__info-item {
+    border-left: 1px solid rgba(128, 128, 128, .25);
+}
+
+.huwd-story__label {
+    display: block;
+    margin-bottom: 5px;
+    font-family: var(--campus-mono-font);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.huwd-story__label i {
+    margin-right: 4px;
+}
+
+.huwd-story__value {
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.huwd-story__value a {
+    color: inherit;
+}
+
+
+/* ==================================================
+   03 · CUERPO DEL ROL Y PIE
+   ================================================== */
+
+.huwd-story__body {
+    padding: 30px;
+    background: var(--campus-surface);
+    color: var(--campus-text);
+    font-family: var(--campus-body-font);
+    font-size: 11px;
+    line-height: 1.85;
+    text-align: justify;
+    overflow-wrap: break-word;
+}
+
+.huwd-story__body b,
+.huwd-story__body strong {
+    color: var(--story-accent);
+}
+
+.huwd-story__body a {
+    color: var(--story-accent);
+}
+
+.huwd-story__body img {
+    max-width: 100%;
+    height: auto;
+}
+
+.huwd-story__footer {
+    padding: 12px;
+    background: var(--story-soft);
+    border-top: 1px solid var(--campus-border);
+    color: var(--story-accent);
+    font-family: var(--campus-mono-font);
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+
+/* ==================================================
+   07 · SNAPSHOT
+   Imagen cuadrada de 100 x 100
+   ================================================== */
+
+.huwd-story--snapshot .huwd-story__header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    background: var(--story-soft);
+}
+
+.huwd-story--snapshot .huwd-story__image {
+    display: block;
+    width: 100px !important;
+    height: 100px !important;
+    min-width: 100px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 6px;
+    outline: 1px solid var(--story-accent);
+    outline-offset: 5px;
+}
+
+.huwd-story--snapshot .huwd-story__heading {
+    flex: 1;
+    padding-left: 18px;
+    border-left: 2px solid var(--story-accent);
+}
+
+.huwd-story--snapshot .huwd-story__title {
+    margin-top: 7px;
+}
+
+
+/* ==================================================
+   08 · MEMORIES
+   Imagen cuadrada de 150 x 150
+   ================================================== */
+
+.huwd-story--memories .huwd-story__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    align-items: stretch;
+    background: var(--story-soft);
+}
+
+.huwd-story--memories .huwd-story__heading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 25px;
+}
+
+.huwd-story--memories .huwd-story__title {
+    margin-top: 10px;
+}
+
+.huwd-story--memories .huwd-story__title::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    margin-top: 12px;
+    background: var(--story-accent);
+}
+
+.huwd-story--memories .huwd-story__image {
+    display: block;
+    width: 150px !important;
+    height: 150px !important;
+    align-self: center;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.huwd-story--memories .huwd-story__info {
+    border-top: 3px solid var(--story-accent);
+}
+
+
+/* ==================================================
+   09 · ECLIPSE
+   Icono Font Awesome circular
+   ================================================== */
+
+.huwd-story--eclipse .huwd-story__header {
+    padding: 25px 20px;
+    background: var(--story-soft);
+    text-align: center;
+}
+
+.huwd-story--eclipse .huwd-story__symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    border: 2px solid var(--story-accent);
+    outline: 1px solid var(--story-accent);
+    outline-offset: 5px;
+    border-radius: 50%;
+    background: var(--campus-surface);
+    color: var(--story-accent);
+    font-size: 32px;
+}
+
+.huwd-story--eclipse .huwd-story__title {
+    font-size: 42px;
+}
+
+.huwd-story--eclipse .huwd-story__eyebrow {
+    margin-top: 10px;
+}
+
+.huwd-story--eclipse .huwd-story__info-item {
+    text-align: center;
+}
+
+
+/* ==================================================
+   10 · TICKET
+   Icono Font Awesome y entrada decorativa
+   ================================================== */
+
+.huwd-story--ticket .huwd-story__header {
+    display: flex;
+    align-items: stretch;
+    background: var(--story-soft);
+}
+
+.huwd-story--ticket .huwd-story__symbol {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 115px;
+    min-width: 115px;
+    background: var(--story-accent);
+    color: var(--story-ink);
+    font-size: 40px;
+    border-right: 2px dashed var(--campus-surface);
+}
+
+.huwd-story--ticket .huwd-story__symbol::before,
+.huwd-story--ticket .huwd-story__symbol::after {
+    content: "";
+    position: absolute;
+    right: -9px;
+    width: 16px;
+    height: 16px;
+    background: var(--campus-surface);
+    border-radius: 50%;
+}
+
+.huwd-story--ticket .huwd-story__symbol::before {
+    top: -8px;
+}
+
+.huwd-story--ticket .huwd-story__symbol::after {
+    bottom: -8px;
+}
+
+.huwd-story--ticket .huwd-story__heading {
+    flex: 1;
+    padding: 25px;
+}
+
+.huwd-story--ticket .huwd-story__title {
+    margin-top: 7px;
+}
+
+.huwd-story--ticket .huwd-story__info {
+    background: var(--campus-bg);
+    color: var(--campus-text);
+    border-top: 1px dashed var(--story-accent);
+    border-bottom: 1px solid var(--campus-border);
+}
+
+.huwd-story--ticket .huwd-story__label {
+    color: var(--story-accent);
+}
+
+
+/* ==================================================
+   11 · CHAPTER
+   Cabecera tipográfica asimétrica
+   ================================================== */
+
+.huwd-story--chapter {
+    border-radius: 4px;
+}
+
+.huwd-story--chapter .huwd-story__header {
+    padding: 30px;
+    background: var(--campus-surface);
+    border-top: 5px solid var(--story-accent);
+}
+
+.huwd-story--chapter .huwd-story__title {
+    margin: 12px 0;
+    font-size: 46px;
+}
+
+.huwd-story--chapter .huwd-story__heading::after {
+    content: "";
+    display: block;
+    height: 3px;
+    margin-top: 20px;
+    background: linear-gradient(
+        to right,
+        var(--story-accent) 12%,
+        var(--story-medium) 12%
+    );
+}
+
+.huwd-story--chapter .huwd-story__info {
+    margin: 0 30px;
+    border-radius: 4px;
+}
+
+.huwd-story--chapter .huwd-story__footer {
+    background: var(--campus-surface);
+}
+
+
+/* ==================================================
+   12 · DAYDREAM
+   Cabecera tipográfica centrada
+   ================================================== */
+
+.huwd-story--daydream .huwd-story__header {
+    padding: 30px 25px;
+    text-align: center;
+    background: linear-gradient(
+        160deg,
+        var(--story-medium),
+        var(--campus-surface)
+    );
+}
+
+.huwd-story--daydream .huwd-story__ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 12px;
+    font-size: 22px;
+    color: var(--story-accent);
+}
+
+.huwd-story--daydream .huwd-story__ornament::before,
+.huwd-story--daydream .huwd-story__ornament::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 1px;
+    background: var(--story-accent);
+}
+
+.huwd-story--daydream .huwd-story__title {
+    font-size: 48px;
+}
+
+.huwd-story--daydream .huwd-story__eyebrow {
+    margin-top: 12px;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.huwd-story--daydream .huwd-story__info {
+    background: var(--story-soft);
+    color: var(--campus-text);
+    border-top: 1px solid var(--campus-border);
+    border-bottom: 1px solid var(--campus-border);
+}
+
+.huwd-story--daydream .huwd-story__info-item {
+    text-align: center;
+}
+
+.huwd-story--daydream .huwd-story__label {
+    color: var(--story-accent);
+}
+
+
+/* ==================================================
+   04 · COMPATIBILIDAD CON FOROACTIVO
+   Evitar saltos de línea estructurales
+   ================================================== */
+
+.huwd-story > br,
+.huwd-story__header > br,
+.huwd-story__heading > br,
+.huwd-story__info > br,
+.huwd-story__info-item > br {
+    display: none !important;
+}
+
+/* ==================================================
+   HUWD · ROLE TEMPLATES
+   TERCERA COLECCIÓN · EVERYDAY OBJECTS
+   ================================================== */
+
+/* ELEMENTOS COMUNES */
+
+.huwd-story__object-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 35px;
+    color: var(--story-accent);
+}
+
+.huwd-story__object-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 20px;
+    background: var(--story-accent);
+    color: var(--story-ink);
+    font-family: var(--campus-mono-font);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.huwd-story__object-brand i {
+    margin-right: 5px;
+}
+
+.huwd-story__barcode {
+    width: 150px;
+    height: 35px;
+    margin: 10px auto;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--story-accent) 0 2px,
+        transparent 2px 4px,
+        var(--story-accent) 4px 5px,
+        transparent 5px 9px,
+        var(--story-accent) 9px 13px,
+        transparent 13px 15px
+    );
+}
+
+
+/* ==================================================
+   13 · BOARDING PASS
+   Tarjeta de embarque
+   ================================================== */
+
+.huwd-story--boarding .huwd-story__header {
+    background: var(--story-soft);
+}
+
+.huwd-story--boarding .huwd-story__boarding-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px;
+}
+
+.huwd-story--boarding .huwd-story__boarding-content {
+    padding: 25px 20px 15px;
+}
+
+.huwd-story--boarding .huwd-story__title {
+    margin-bottom: 15px;
+}
+
+.huwd-story--boarding .huwd-story__info {
+    background: transparent;
+    color: var(--campus-text);
+}
+
+.huwd-story--boarding .huwd-story__info-item {
+    padding: 10px 8px;
+}
+
+.huwd-story--boarding .huwd-story__label {
+    color: var(--story-accent);
+}
+
+.huwd-story--boarding .huwd-story__stub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-left: 2px dashed var(--story-accent);
+    color: var(--story-accent);
+    font: bold 10px var(--campus-mono-font);
+}
+
+.huwd-story--boarding .huwd-story__barcode {
+    width: 70px;
+    height: 65px;
+    background: repeating-linear-gradient(
+        0deg,
+        var(--story-accent) 0 2px,
+        transparent 2px 4px,
+        var(--story-accent) 4px 5px,
+        transparent 5px 8px
+    );
+}
+
+.huwd-story--boarding .huwd-story__body {
+    border-top: 2px dashed var(--story-accent);
+}
+
+
+/* ==================================================
+   14 · MIXTAPE
+   Disco de vinilo y reproductor
+   ================================================== */
+
+.huwd-story--mixtape .huwd-story__header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    background: var(--story-soft);
+}
+
+.huwd-story--mixtape .huwd-story__record {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid #292929;
+    background: repeating-radial-gradient(
+        circle,
+        #171717 0 4px,
+        #333333 5px,
+        #171717 6px 8px
+    );
+    box-shadow: 3px 5px 10px #0003;
+}
+
+.huwd-story--mixtape .huwd-story__record i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--story-accent);
+    color: var(--story-ink);
+    font-size: 20px;
+}
+
+.huwd-story--mixtape .huwd-story__heading {
+    flex: 1;
+}
+
+.huwd-story--mixtape .huwd-story__title {
+    margin: 8px 0;
+}
+
+.huwd-story--mixtape .huwd-story__progress {
+    height: 4px;
+    margin-top: 15px;
+    border-radius: 5px;
+    background: var(--story-medium);
+}
+
+.huwd-story--mixtape .huwd-story__progress::before {
+    content: "";
+    display: block;
+    width: 38%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--story-accent);
+}
+
+.huwd-story--mixtape .huwd-story__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 15px;
+    color: var(--story-accent);
+    font-size: 15px;
+}
+
+.huwd-story--mixtape .huwd-story__controls .fa-circle-play {
+    font-size: 30px;
+}
+
+.huwd-story--mixtape .huwd-story__info {
+    background: var(--campus-bg);
+    color: var(--campus-text);
+}
+
+.huwd-story--mixtape .huwd-story__label {
+    color: var(--story-accent);
+}
+
+
+/* ==================================================
+   15 · CLASSIFIED
+   Expediente confidencial
+   ================================================== */
+
+.huwd-story--classified {
+    border-radius: 3px;
+    border-top: 7px solid var(--story-accent);
+}
+
+.huwd-story--classified .huwd-story__header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: var(--story-soft);
+}
+
+.huwd-story--classified .huwd-story__heading {
+    flex: 1;
+}
+
+.huwd-story--classified .huwd-story__stamp {
+    padding: 8px;
+    border: 3px double var(--story-accent);
+    color: var(--story-accent);
+    font: bold 11px var(--campus-mono-font);
+    letter-spacing: 1px;
+    transform: rotate(-9deg);
+    text-transform: uppercase;
+}
+
+.huwd-story--classified .huwd-story__info {
+    display: block;
+    margin: 20px 25px 0;
+    background: transparent;
+    color: var(--campus-text);
+}
+
+.huwd-story--classified .huwd-story__info-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px dashed var(--campus-border);
+}
+
+.huwd-story--classified .huwd-story__label {
+    color: var(--story-accent);
+    margin: 0;
+}
+
+
+/* ==================================================
+   16 · RECEIPT
+   Recibo de compra
+   ================================================== */
+
+.huwd-story--receipt {
+    width: 600px;
+    border-radius: 0;
+    border: 0;
+}
+
+.huwd-story--receipt .huwd-story__header {
+    padding: 25px;
+    text-align: center;
+}
+
+.huwd-story--receipt .huwd-story__object-icon {
+    margin-bottom: 15px;
+}
+
+.huwd-story--receipt .huwd-story__eyebrow {
+    margin-top: 12px;
+}
+
+.huwd-story--receipt .huwd-story__info {
+    display: block;
+    margin: 0 25px;
+    padding: 10px 0;
+    border-top: 2px dashed var(--story-accent);
+    border-bottom: 2px dashed var(--story-accent);
+    background: transparent;
+    color: var(--campus-text);
+}
+
+.huwd-story--receipt .huwd-story__info-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 8px 0;
+    border: 0;
+}
+
+.huwd-story--receipt .huwd-story__label {
+    margin: 0;
+    color: var(--story-accent);
+}
+
+.huwd-story--receipt .huwd-story__value {
+    font-family: var(--campus-mono-font);
+    text-align: right;
+}
+
+.huwd-story--receipt .huwd-story__footer {
+    position: relative;
+    margin: 0 25px;
+    padding: 15px 0 25px;
+    border-top: 2px dashed var(--story-accent);
+    background: transparent;
+}
+
+.huwd-story--receipt::after {
+    content: "";
+    display: block;
+    height: 10px;
+    background: linear-gradient(
+        135deg, var(--story-accent) 25%, transparent 25%
+    ) -10px 0,
+    linear-gradient(
+        225deg, var(--story-accent) 25%, transparent 25%
+    ) -10px 0;
+    background-size: 20px 20px;
+}
+
+
+/* ==================================================
+   17 · AIR MAIL
+   Carta postal
+   ================================================== */
+
+.huwd-story--airmail {
+    border: 0;
+    border-radius: 2px;
+    padding: 7px;
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--story-accent) 0 12px,
+        var(--campus-surface) 12px 24px,
+        var(--story-medium) 24px 36px,
+        var(--campus-surface) 36px 48px
+    );
+}
+
+.huwd-story--airmail .huwd-story__header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: var(--campus-surface);
+}
+
+.huwd-story--airmail .huwd-story__heading {
+    flex: 1;
+}
+
+.huwd-story--airmail .huwd-story__postal-stamp {
+    width: 85px;
+    height: 105px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-shrink: 0;
+    border: 4px dotted var(--story-accent);
+    background: var(--story-soft);
+    color: var(--story-accent);
+    font: bold 8px var(--campus-mono-font);
+    transform: rotate(5deg);
+}
+
+.huwd-story--airmail .huwd-story__postal-stamp i {
+    font-size: 32px;
+}
+
+.huwd-story--airmail .huwd-story__info {
+    background: var(--story-soft);
+    color: var(--campus-text);
+    border-block: 1px solid var(--campus-border);
+}
+
+.huwd-story--airmail .huwd-story__label {
+    color: var(--story-accent);
+}
+
+
+/* ==================================================
+   18 · ARCADE
+   Pantalla de videojuego
+   ================================================== */
+
+.huwd-story--arcade .huwd-story__header {
+    padding: 25px;
+    background: #15171b;
+    text-align: center;
+    border: 8px solid var(--campus-surface);
+    box-shadow: inset 0 0 0 2px var(--story-accent);
+}
+
+.huwd-story--arcade .huwd-story__object-icon {
+    margin: 15px 0;
+    font-size: 45px;
+}
+
+.huwd-story--arcade .huwd-story__title {
+    font-family: var(--campus-mono-font);
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 var(--story-medium);
+}
+
+.huwd-story--arcade .huwd-story__health {
+    width: 180px;
+    height: 12px;
+    margin: 18px auto 10px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--story-accent) 0 14px,
+        transparent 14px 18px
+    );
+}
+
+.huwd-story--arcade .huwd-story__health::after {
+    content: "";
+    display: block;
+    width: 30%;
+    height: 100%;
+    margin-left: auto;
+    background: repeating-linear-gradient(
+        90deg,
+        #393d45 0 14px,
+        #15171b 14px 18px
+    );
+}
+
+.huwd-story--arcade .huwd-story__info-item {
+    text-align: center;
+}
+
+.huwd-story--arcade .huwd-story__footer {
+    background: #15171b;
+}
+
+
+/* ==================================================
+   19 · BREAKING NEWS
+   Portada de periódico
+   ================================================== */
+
+.huwd-story--newspaper {
+    border-radius: 0;
+}
+
+.huwd-story--newspaper .huwd-story__header {
+    padding: 20px 25px;
+    text-align: center;
+}
+
+.huwd-story--newspaper .huwd-story__masthead {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding-bottom: 12px;
+    border-bottom: 4px double var(--story-accent);
+    color: var(--story-accent);
+    font: 32px var(--campus-title-font);
+}
+
+.huwd-story--newspaper .huwd-story__masthead i {
+    font-size: 25px;
+}
+
+.huwd-story--newspaper .huwd-story__edition {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--campus-border);
+    font: 9px var(--campus-mono-font);
+    text-transform: uppercase;
+    color: var(--campus-muted);
+}
+
+.huwd-story--newspaper .huwd-story__title {
+    margin: 20px 0 10px;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.huwd-story--newspaper .huwd-story__info {
+    margin: 0 25px;
+    border-block: 1px solid var(--story-accent);
+    background: transparent;
+    color: var(--campus-text);
+}
+
+.huwd-story--newspaper .huwd-story__label {
+    color: var(--story-accent);
+}
+
+.huwd-story--newspaper .huwd-story__footer {
+    border-top: 4px double var(--story-accent);
+    background: transparent;
+}
+
+
+/* ==================================================
+   20 · KEYCARD
+   Tarjeta de acceso de hotel
+   ================================================== */
+
+.huwd-story--keycard .huwd-story__header {
+    padding: 25px;
+    background: linear-gradient(
+        125deg,
+        var(--story-accent),
+        color-mix(in srgb, var(--story-accent) 75%, #000)
+    );
+    color: var(--story-ink);
+}
+
+.huwd-story--keycard .huwd-story__hotel-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: bold 10px var(--campus-mono-font);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.huwd-story--keycard .huwd-story__hotel-brand i {
+    font-size: 28px;
+}
+
+.huwd-story--keycard .huwd-story__hotel-brand .fa-wifi {
+    margin-left: auto;
+    font-size: 20px;
+    transform: rotate(90deg);
+}
+
+.huwd-story--keycard .huwd-story__title {
+    margin: 25px 0;
+    font-size: 46px;
+    color: inherit;
+}
+
+.huwd-story--keycard .huwd-story__access {
+    display: flex;
+    justify-content: space-between;
+    font: bold 9px var(--campus-mono-font);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.huwd-story--keycard .huwd-story__info {
+    border-top: 18px solid #171717;
+    border-bottom: 1px solid var(--campus-border);
+    background: var(--story-soft);
+    color: var(--campus-text);
+}
+
+.huwd-story--keycard .huwd-story__label {
+    color: var(--story-accent);
+}
+
+
+/* ==================================================
+   COMPATIBILIDAD CON FOROACTIVO
+   ================================================== */
+
+.huwd-story__boarding-main > br,
+.huwd-story__boarding-content > br,
+.huwd-story__object-brand > br,
+.huwd-story__stub > br,
+.huwd-story__controls > br,
+.huwd-story__record > br,
+.huwd-story__masthead > br,
+.huwd-story__edition > br,
+.huwd-story__hotel-brand > br,
+.huwd-story__access > br {
+    display: none !important;
+}
