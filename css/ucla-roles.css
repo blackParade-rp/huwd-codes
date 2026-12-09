@@ -2678,3 +2678,22 @@
 .campus-post-card .huwd-object__meta a.mentiontag:hover {
     text-decoration: underline !important;
 }
+/* ==========================================
+   HUWD · STUDENT ID
+   Alineación vertical del título
+   ========================================== */
+
+.huwd-object--id .huwd-object__head {
+    align-items: center !important;
+}
+
+.huwd-object--id .huwd-object__title {
+    align-self: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.huwd-object--id .huwd-object__icon {
+    align-self: center !important;
+    margin-bottom: 0 !important;
+}
