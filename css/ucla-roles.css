@@ -2639,3 +2639,42 @@
     color: inherit !important;
     text-decoration: underline !important;
 }
+/* ==========================================
+   HUWD · VISIBILIDAD DE MENCIONES EN ROLES
+   ========================================== */
+
+/* Enlaces dentro de los datos del rol */
+
+.campus-post-card .huwd-role__meta a,
+.campus-post-card .huwd-story__info a,
+.campus-post-card .huwd-object__meta a {
+    color: inherit !important;
+}
+
+/* Elementos internos de las menciones */
+
+.campus-post-card .huwd-role__meta a *,
+.campus-post-card .huwd-story__info a *,
+.campus-post-card .huwd-object__meta a * {
+    color: inherit !important;
+}
+
+/* Menciones de Foroactivo */
+
+.campus-post-card .huwd-role__meta a.mentiontag,
+.campus-post-card .huwd-story__info a.mentiontag,
+.campus-post-card .huwd-object__meta a.mentiontag {
+    color: inherit !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+}
+
+/* Efecto al pasar el ratón */
+
+.campus-post-card .huwd-role__meta a.mentiontag:hover,
+.campus-post-card .huwd-story__info a.mentiontag:hover,
+.campus-post-card .huwd-object__meta a.mentiontag:hover {
+    text-decoration: underline !important;
+}
