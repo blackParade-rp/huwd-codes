@@ -2752,7 +2752,7 @@
     background: var(--campus-surface);
     color: var(--campus-text);
     font-family: Verdana, Geneva, sans-serif !important;
-    font-size: 10px !important;
+    font-size: 12px !important;
     line-height: 1.85;
     text-align: justify;
     overflow-wrap: break-word;
