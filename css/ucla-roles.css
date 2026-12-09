@@ -1596,6 +1596,65 @@
     color: var(--story-accent);
 }
 
+/* ==========================================
+   HUWD · MEMORIES
+   Imagen integrada en la cabecera
+   ========================================== */
+
+.huwd-story.huwd-story--memories {
+    overflow: hidden;
+}
+
+.huwd-story--memories .huwd-story__header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    align-items: stretch !important;
+    min-height: 150px;
+    padding: 0 !important;
+    gap: 0 !important;
+    overflow: hidden;
+    border-radius: 0 !important;
+}
+
+/* Espaciado reservado únicamente al título */
+
+.huwd-story--memories .huwd-story__heading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 25px !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Imagen cuadrada integrada */
+
+.huwd-story--memories .huwd-story__header
+> .huwd-story__image {
+    display: block !important;
+    width: 150px !important;
+    height: 100% !important;
+    min-height: 150px;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover;
+    object-position: center;
+    align-self: stretch !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+}
+
+/* Evitar espacios adicionales de Foroactivo */
+
+.huwd-story--memories .huwd-story__header > br {
+    display: none !important;
+}
+
 
 /* ==================================================
    COMPATIBILIDAD CON FOROACTIVO
