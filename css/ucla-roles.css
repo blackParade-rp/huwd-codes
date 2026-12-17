@@ -2831,3 +2831,296 @@
 .huwd-object--simple .huwd-simple__value a:hover {
     text-decoration: underline;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Parisienne&display=swap');
+/* Font Awesome ya se carga en HUWD. */
+
+.oversaj.oversaj-luna {
+  --oversaj-ink: color-mix(in srgb,var(--campus-post-group, var(--season-primary, #2774AE)) 54%,var(--campus-text, #243447));
+  --oversaj-hilo: color-mix(in srgb,var(--campus-post-group, var(--season-primary, #2774AE)) 36%,transparent);
+  --oversaj-luz: color-mix(in srgb,var(--campus-post-group, var(--season-primary, #2774AE)) 12%,transparent);
+  box-sizing: border-box;
+  width: 600px;
+  max-width: 100%;
+  margin: 30px auto;
+  padding: 0;
+  background: color-mix(in srgb,var(--campus-text, #243447) 3%,transparent);
+  color: var(--campus-text, #243447);
+  border: 1px solid var(--oversaj-hilo);
+  border-radius: 100px 100px 8px 8px / 52px 52px 8px 8px;
+  white-space: normal;
+}
+.oversaj.oversaj-luna > br,
+.oversaj .oversaj-cielo br,
+.oversaj .oversaj-firmas br { display: none !important; }
+
+.oversaj .oversaj-cielo, .oversaj .oversaj-cielo div,
+.oversaj .oversaj-firmas, .oversaj .oversaj-firmas > div {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.oversaj .oversaj-cielo {
+  border-radius: inherit;
+  padding: 28px 6% 0;
+  background:
+    radial-gradient(ellipse at 50% 0%,var(--oversaj-luz),transparent 72%),
+    radial-gradient(circle at 18% 33%,var(--oversaj-hilo) 1px,transparent 2px),
+    radial-gradient(circle at 25% 19%,var(--oversaj-hilo) 1px,transparent 2px),
+    radial-gradient(circle at 79% 26%,var(--oversaj-hilo) 1px,transparent 2px),
+    radial-gradient(circle at 87% 41%,var(--oversaj-hilo) 1px,transparent 2px);
+}
+.oversaj .oversaj-cielo .oversaj-orbita {
+  position: relative;
+  width: 110px;
+  margin: 0 auto 10px;
+  color: var(--oversaj-ink);
+  font: 22px/46px Georgia,serif;
+}
+.oversaj .oversaj-orbita::before {
+  content: "";
+  position: absolute;
+  inset: 9px 5px;
+  border-radius: 50%;
+  border: 1px solid var(--oversaj-hilo);
+  transform: rotate(-15deg);
+}
+.oversaj .oversaj-orbita::after {
+  content: "✦";
+  position: absolute;
+  right: 11px;
+  top: 0;
+  font: 14px/16px Georgia,serif;
+}
+.oversaj .oversaj-cielo .oversaj-titulo {
+  display: block;
+  width: 100%;
+  padding: 0 4px;
+  font: 400 48px/1.2 Parisienne,'Segoe Script',Georgia,serif !important;
+  color: var(--oversaj-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  text-wrap: balance;
+  word-break: normal;
+}
+.oversaj .oversaj-cielo .oversaj-datos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 16px;
+  margin: 12px auto 0;
+  font: 10px/16px Verdana,sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--campus-text, #243447);
+}
+.oversaj .oversaj-datos > div::before {
+  content: "✧";
+  margin-right: 7px;
+  color: var(--oversaj-ink);
+}
+.oversaj .oversaj-cielo::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin: 22px auto 0;
+  background: linear-gradient(90deg,transparent,var(--oversaj-hilo),transparent);
+}
+.oversaj .oversaj-cielo ~ .oversaj-rol {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 25px 7.5% 29px;
+  text-align: justify;
+  font: 10px/1.85 Verdana,Geneva,sans-serif !important;
+  color: var(--campus-text, #243447);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.oversaj .oversaj-firmas {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px 10px;
+  padding: 17px 5% 15px;
+  border-top: 1px solid var(--oversaj-hilo);
+  border-radius: 0 0 7px 7px;
+  background: linear-gradient(transparent,var(--oversaj-luz));
+  font: 10px/16px Verdana,sans-serif;
+}
+.oversaj .oversaj-firmas::before {
+  content: "✦";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--oversaj-ink);
+  font: 16px/18px Georgia,serif;
+}
+.oversaj .oversaj-firmas > div {
+  border-bottom: 1px solid var(--oversaj-hilo);
+  padding: 2px 4px;
+}
+.oversaj .oversaj-firmas a {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.oversaj.oversaj-clima {
+  --oversaj-ink: color-mix(in srgb,var(--campus-post-group, var(--season-primary, #2774AE)) 54%,var(--campus-text, #243447));
+  --oversaj-hilo: color-mix(in srgb,var(--campus-post-group, var(--season-primary, #2774AE)) 36%,transparent);
+  --oversaj-luz: color-mix(in srgb,var(--campus-post-group, var(--season-primary, #2774AE)) 12%,transparent);
+  box-sizing: border-box;
+  width: 600px;
+  max-width: 100%;
+  margin: 30px auto;
+  padding: 0;
+  background: color-mix(in srgb,var(--campus-text, #243447) 3%,transparent);
+  color: var(--campus-text, #243447);
+  border: 1px solid var(--oversaj-hilo);
+  border-radius: 100px 100px 8px 8px / 52px 52px 8px 8px;
+  white-space: normal;
+}
+.oversaj.oversaj-clima > br,
+.oversaj.oversaj-clima .oversaj-cielo br,
+.oversaj.oversaj-clima .oversaj-firmas br { display: none !important; }
+
+.oversaj.oversaj-clima .oversaj-cielo, .oversaj.oversaj-clima .oversaj-cielo div,
+.oversaj.oversaj-clima .oversaj-firmas, .oversaj.oversaj-clima .oversaj-firmas > div {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.oversaj.oversaj-clima .oversaj-cielo {
+  border-radius: inherit;
+  padding: 28px 6% 0;
+  background:
+    radial-gradient(ellipse at 50% 0%,var(--oversaj-luz),transparent 72%),
+    radial-gradient(circle at 18% 33%,var(--oversaj-hilo) 1px,transparent 2px),
+    radial-gradient(circle at 25% 19%,var(--oversaj-hilo) 1px,transparent 2px),
+    radial-gradient(circle at 79% 26%,var(--oversaj-hilo) 1px,transparent 2px),
+    radial-gradient(circle at 87% 41%,var(--oversaj-hilo) 1px,transparent 2px);
+}
+.oversaj.oversaj-clima .oversaj-cielo .oversaj-orbita {
+  position: relative;
+  width: 110px;
+  margin: 0 auto 10px;
+  color: var(--oversaj-ink);
+  font: 22px/46px Georgia,serif;
+}
+.oversaj.oversaj-clima .oversaj-cielo .oversaj-titulo {
+  display: block;
+  width: 100%;
+  padding: 0 4px;
+  font: 400 48px/1.2 Parisienne,'Segoe Script',Georgia,serif !important;
+  color: var(--oversaj-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  text-wrap: balance;
+  word-break: normal;
+}
+.oversaj.oversaj-clima .oversaj-cielo .oversaj-datos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 16px;
+  margin: 12px auto 0;
+  font: 10px/16px Verdana,sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--campus-text, #243447);
+}
+.oversaj.oversaj-clima .oversaj-datos > div::before {
+  content: "✧";
+  margin-right: 7px;
+  color: var(--oversaj-ink);
+}
+.oversaj.oversaj-clima .oversaj-cielo::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin: 22px auto 0;
+  background: linear-gradient(90deg,transparent,var(--oversaj-hilo),transparent);
+}
+.oversaj.oversaj-clima .oversaj-cielo ~ .oversaj-rol {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 25px 7.5% 29px;
+  text-align: justify;
+  font: 10px/1.85 Verdana,Geneva,sans-serif !important;
+  color: var(--campus-text, #243447);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.oversaj.oversaj-clima .oversaj-firmas {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px 10px;
+  padding: 17px 5% 15px;
+  border-top: 1px solid var(--oversaj-hilo);
+  border-radius: 0 0 7px 7px;
+  background: linear-gradient(transparent,var(--oversaj-luz));
+  font: 10px/16px Verdana,sans-serif;
+}
+.oversaj.oversaj-clima .oversaj-firmas::before {
+  content: var(--oversaj-marca);
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--oversaj-ink);
+  font: 16px/18px Georgia,serif;
+}
+.oversaj.oversaj-clima .oversaj-firmas > div {
+  border-bottom: 1px solid var(--oversaj-hilo);
+  padding: 2px 4px;
+}
+.oversaj.oversaj-clima .oversaj-firmas a {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.oversaj.oversaj-clima .oversaj-orbita::before, .oversaj.oversaj-clima .oversaj-orbita::after { content: none; }
+.oversaj.oversaj-clima .oversaj-cielo .oversaj-orbita {
+  width: 240px;
+  height: 58px;
+  margin: 0 auto 10px;
+  background: linear-gradient(90deg,var(--oversaj-hilo),var(--oversaj-ink) 43% 57%,var(--oversaj-hilo));
+  display: block;
+  mask: var(--oversaj-dibujo) center / contain no-repeat;
+}
+
+.oversaj.oversaj-sun {
+  --oversaj-marca: "☀";
+  --oversaj-dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%2058%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2229%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2229%22%20r%3D%2210%22%20fill%3D%22black%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M137.00%2029.00%20l10.00%200.00%22/%3E%3Cpath%20d%3D%22M136.42%2033.40%20l3.86%201.04%22/%3E%3Cpath%20d%3D%22M134.72%2037.50%20l8.66%205.00%22/%3E%3Cpath%20d%3D%22M132.02%2041.02%20l2.83%202.83%22/%3E%3Cpath%20d%3D%22M128.50%2043.72%20l5.00%208.66%22/%3E%3Cpath%20d%3D%22M124.40%2045.42%20l1.04%203.86%22/%3E%3Cpath%20d%3D%22M120.00%2046.00%20l0.00%2010.00%22/%3E%3Cpath%20d%3D%22M115.60%2045.42%20l-1.04%203.86%22/%3E%3Cpath%20d%3D%22M111.50%2043.72%20l-5.00%208.66%22/%3E%3Cpath%20d%3D%22M107.98%2041.02%20l-2.83%202.83%22/%3E%3Cpath%20d%3D%22M105.28%2037.50%20l-8.66%205.00%22/%3E%3Cpath%20d%3D%22M103.58%2033.40%20l-3.86%201.04%22/%3E%3Cpath%20d%3D%22M103.00%2029.00%20l-10.00%200.00%22/%3E%3Cpath%20d%3D%22M103.58%2024.60%20l-3.86%20-1.04%22/%3E%3Cpath%20d%3D%22M105.28%2020.50%20l-8.66%20-5.00%22/%3E%3Cpath%20d%3D%22M107.98%2016.98%20l-2.83%20-2.83%22/%3E%3Cpath%20d%3D%22M111.50%2014.28%20l-5.00%20-8.66%22/%3E%3Cpath%20d%3D%22M115.60%2012.58%20l-1.04%20-3.86%22/%3E%3Cpath%20d%3D%22M120.00%2012.00%20l-0.00%20-10.00%22/%3E%3Cpath%20d%3D%22M124.40%2012.58%20l1.04%20-3.86%22/%3E%3Cpath%20d%3D%22M128.50%2014.28%20l5.00%20-8.66%22/%3E%3Cpath%20d%3D%22M132.02%2016.98%20l2.83%20-2.83%22/%3E%3Cpath%20d%3D%22M134.72%2020.50%20l8.66%20-5.00%22/%3E%3Cpath%20d%3D%22M136.42%2024.60%20l3.86%20-1.04%22/%3E%3Cpath%20d%3D%22M3%2029h67m100%200h67M78%2029l5%20-3%205%203%20-5%203zM152%2029l5%20-3%205%203%20-5%203z%22/%3E%3C/svg%3E");
+}
+
+.oversaj.oversaj-rain {
+  --oversaj-marca: "☂";
+  --oversaj-dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%2058%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M106%2030a8%208%200%200%201%200-16%2014%2014%200%200%201%2027%203%207%207%200%201%201%201%2013zM113%2035l-4%208m13-8-7%2014m16-14-4%208%22/%3E%3Cellipse%20cx%3D%22120%22%20cy%3D%2252%22%20rx%3D%2226%22%20ry%3D%223%22/%3E%3Cpath%20d%3D%22M15%2023l-4%209m11%201-2%205%22/%3E%3Cpath%20d%3D%22M39%2017l-4%209m11%201-2%205%22/%3E%3Cpath%20d%3D%22M63%2011l-4%209m11%201-2%205%22/%3E%3Cpath%20d%3D%22M86%2027l-4%209m11%201-2%205%22/%3E%3Cpath%20d%3D%22M154%2010l-4%209m11%201-2%205%22/%3E%3Cpath%20d%3D%22M177%2026l-4%209m11%201-2%205%22/%3E%3Cpath%20d%3D%22M201%2020l-4%209m11%201-2%205%22/%3E%3Cpath%20d%3D%22M225%2014l-4%209m11%201-2%205%22/%3E%3C/svg%3E");
+}
+
+.oversaj.oversaj-thunder {
+  --oversaj-marca: "ϟ";
+  --oversaj-dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%2058%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22M126%203L101%2033h16l-5%2022%2027-32h-17z%22/%3E%3Cpath%20d%3D%22M2%2032H42l11-8-3%2010%2020-6%207%205%2015-12M148%2037l15-12%207%205%2020-6-3%2010%2011-8h40M91%2011l7%206m-15%200%207%203m51%2021%207%206m-1-11%208%203%22/%3E%3C/svg%3E");
+}
+/* Menciones y enlaces: contraste en ambos modos. */
+.oversaj:is(.oversaj-luna,.oversaj-clima) :is(.oversaj-datos,.oversaj-firmas) a,
+.oversaj:is(.oversaj-luna,.oversaj-clima) :is(.oversaj-datos,.oversaj-firmas) a * {
+  color: var(--oversaj-ink) !important;
+}
