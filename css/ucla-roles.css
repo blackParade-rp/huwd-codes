@@ -2832,7 +2832,6 @@
     text-decoration: underline;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Parisienne&display=swap');
 /* Font Awesome ya se carga en HUWD. */
 
 .oversaj.oversaj-luna {
@@ -3123,4 +3122,19 @@
 .oversaj:is(.oversaj-luna,.oversaj-clima) :is(.oversaj-datos,.oversaj-firmas) a,
 .oversaj:is(.oversaj-luna,.oversaj-clima) :is(.oversaj-datos,.oversaj-firmas) a * {
   color: var(--oversaj-ink) !important;
+}
+
+/* =========================================
+   HUWD · OVERSAJ
+   Tipografía de los títulos
+========================================= */
+
+.oversaj.oversaj-luna .oversaj-cielo .oversaj-titulo,
+.oversaj.oversaj-clima .oversaj-cielo .oversaj-titulo {
+    font-family: 'Great Vibes', cursive !important;
+    font-size: 46px !important;
+    font-weight: 400 !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
 }
