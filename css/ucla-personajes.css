@@ -3070,6 +3070,36 @@ body#modernbb .huwd-file .huwd-file__field--full strong {
 }
 
 /* ==========================================
+   HUWD · CRONOLOGÍA PERSONAL
+   Corrección de iconos Font Awesome
+   ========================================== */
+
+/* Icono de calendario junto a cada mes */
+
+body#modernbb .huwd-trunk__month-title::before {
+    content: "\f133" !important;
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-style: normal !important;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--trunk-accent);
+}
+
+/* Icono del pie de la cronología */
+
+body#modernbb .huwd-trunk:has(.huwd-trunk__month)
+.huwd-trunk__footer::before {
+    content: "\f017" !important;
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-style: normal !important;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--trunk-accent);
+}
+
+/* ==========================================
    HUWD · CALENDARIO INTERNO DE FRATERNIDADES
    ========================================== */
 
