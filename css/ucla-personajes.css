@@ -2100,17 +2100,276 @@ body#modernbb .huwd-file .huwd-file__field--full strong {
     display: none !important;
 }
 /* RELACIONES */
-.huwd-trunk__relation-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 16px; }
-.huwd-trunk__relation { min-width: 0; padding: 12px; border: 1px solid var(--campus-border); border-radius: 8px; background: var(--campus-surface); }
-.huwd-trunk__relation-top { display: flex; gap: 11px; align-items: center; margin-bottom: 10px; }
-.huwd-trunk__relation-avatar { width: 72px; height: 72px; flex: 0 0 72px; overflow: hidden; border-radius: 7px; border: 2px solid var(--trunk-accent); background: var(--trunk-soft); }
-.huwd-trunk__relation-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.huwd-trunk__relation-name { color: var(--campus-text); font: 700 13px var(--campus-body-font); }
-.huwd-trunk__relation-kind { display: block; margin-top: 4px; color: var(--trunk-accent); font: 700 9px var(--campus-mono-font); text-transform: uppercase; }
-.huwd-trunk__description { color: var(--campus-text); font-size: 11px; line-height: 1.7; }
-.huwd-trunk__relation-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-.huwd-trunk__relation-actions a, .huwd-trunk__role-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid var(--trunk-accent); border-radius: 5px; color: var(--trunk-accent) !important; font: 700 10px var(--campus-mono-font); text-decoration: none !important; }
-.huwd-trunk__relation-actions a:hover, .huwd-trunk__role-link:hover { background: var(--trunk-soft); }
+/* ==========================================
+   HUWD · RELACIONES
+   UCLA Personal Network
+   ========================================== */
+
+/* 01. Distribución de las relaciones */
+
+.huwd-trunk__relation-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+    align-items: stretch;
+}
+
+/* 02. Tarjeta individual */
+
+.huwd-trunk__relation {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+
+    border: 1px solid var(--campus-border);
+    border-radius: 7px;
+    background: var(--campus-surface);
+}
+
+/* Cabecera del directorio universitario */
+
+.huwd-trunk__relation::before {
+    content: "UCLA · CONNECTIONS";
+
+    display: flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 7px 12px;
+
+    background: var(--trunk-accent);
+    color: var(--trunk-ink);
+
+    font: 700 8px/1.3 var(--campus-mono-font);
+    letter-spacing: 1.5px;
+}
+
+/* 03. Imagen y datos del personaje */
+
+.huwd-trunk__relation-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+
+    background: var(--trunk-soft);
+    border-bottom: 1px solid var(--campus-border);
+}
+
+.huwd-trunk__relation-top > div:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Imagen de contacto */
+
+.huwd-trunk__relation-avatar {
+    width: 80px;
+    height: 80px;
+    flex: 0 0 80px;
+
+    overflow: hidden;
+
+    border: 2px solid var(--trunk-accent);
+    border-radius: 5px;
+    background: var(--campus-surface);
+}
+
+.huwd-trunk__relation-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Nombre del personaje */
+
+.huwd-trunk__relation-name {
+    margin-bottom: 6px;
+
+    color: var(--campus-text);
+    font: 700 12px/1.4 var(--campus-body-font);
+
+    overflow-wrap: anywhere;
+}
+
+/* Tipo de relación */
+
+.huwd-trunk__relation-kind {
+    display: inline-block;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 4px 6px;
+
+    background: var(--trunk-accent);
+    color: var(--trunk-ink) !important;
+    border-radius: 3px;
+
+    font: 700 8px/1.4 var(--campus-mono-font);
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   04. DESCRIPCIÓN DE LA RELACIÓN
+   ========================================== */
+
+.huwd-trunk__relation .huwd-trunk__description {
+    height: 100px;
+    min-height: 100px;
+    max-height: 100px;
+
+    margin: 12px;
+    padding: 0 7px 0 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+
+    color: var(--campus-text);
+    font: 10px/1.8 Verdana, Geneva, sans-serif;
+    text-align: justify;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--trunk-accent) transparent;
+}
+
+.huwd-trunk__relation .huwd-trunk__description p {
+    margin: 0 0 8px;
+}
+
+.huwd-trunk__relation .huwd-trunk__description p:last-child {
+    margin-bottom: 0;
+}
+
+/* Scroll personalizado */
+
+.huwd-trunk__description::-webkit-scrollbar {
+    width: 4px;
+}
+
+.huwd-trunk__description::-webkit-scrollbar-thumb {
+    background: var(--trunk-accent);
+    border-radius: 8px;
+}
+
+.huwd-trunk__description::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ==========================================
+   05. PIE Y ENLACES DEL CONTACTO
+   ========================================== */
+
+.huwd-trunk__relation-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+
+    margin: auto 0 0;
+    padding: 8px 12px;
+
+    border-top: 1px solid var(--campus-border);
+    background: var(--trunk-soft);
+}
+
+/* Texto decorativo del pie */
+
+.huwd-trunk__relation-actions::before {
+    content: "PERSONAL NETWORK";
+
+    flex: 1;
+    min-width: 0;
+
+    color: var(--campus-muted);
+    font: 700 8px/1.4 var(--campus-mono-font);
+    letter-spacing: .8px;
+}
+
+/* Botones: ocultar texto y conservar iconos */
+
+.huwd-trunk .huwd-trunk__relation-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+
+    padding: 0;
+    gap: 0;
+
+    border: 1px solid var(--campus-border);
+    border-radius: 4px;
+    background: var(--campus-surface);
+
+    color: var(--trunk-accent) !important;
+    font-size: 0 !important;
+    text-decoration: none !important;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+.huwd-trunk .huwd-trunk__relation-actions a i {
+    margin: 0;
+    font-size: 11px !important;
+    line-height: 1;
+    color: inherit !important;
+}
+
+.huwd-trunk .huwd-trunk__relation-actions a:hover {
+    background: var(--trunk-accent);
+    border-color: var(--trunk-accent);
+    color: var(--trunk-ink) !important;
+}
+
+/* ==========================================
+   06. SALTOS DE LÍNEA DE FOROACTIVO
+   ========================================== */
+
+.huwd-trunk__relation-list > br,
+.huwd-trunk__relation > br,
+.huwd-trunk__relation-top > br,
+.huwd-trunk__relation-top > div > br,
+.huwd-trunk__relation-actions > br {
+    display: none !important;
+}
+
+/* ==========================================
+   07. CONSERVAR ENLACES DE CRONOLOGÍA
+   ========================================== */
+
+.huwd-trunk__role-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 9px;
+    border: 1px solid var(--trunk-accent);
+    border-radius: 5px;
+
+    color: var(--trunk-accent) !important;
+    font: 700 10px var(--campus-mono-font);
+    text-decoration: none !important;
+}
+
+.huwd-trunk__role-link:hover {
+    background: var(--trunk-soft);
+}
 /* ==========================================
    HUWD · CRONOLOGÍA PERSONAL
    UCLA · Campus Planner
