@@ -2762,3 +2762,22 @@
 .huwd-trunk__header::after {
     content: "\f073";
 }
+/* ==========================================
+   HUWD · EXPEDIENTE ACADÉMICO
+   Corrección de iconos decorativos
+   ========================================== */
+
+.huwd-academic__header::before,
+.huwd-academic__header::after,
+.huwd-academic__identity::before,
+.huwd-academic__identity::after,
+.huwd-academic__footer::before,
+.huwd-academic__footer::after {
+    font-family: "Font Awesome 6 Pro",
+                 "Font Awesome 6 Free",
+                 "Font Awesome 7 Pro",
+                 "Font Awesome 7 Free",
+                 "FontAwesome" !important;
+    font-weight: 900 !important;
+    font-style: normal !important;
+}
