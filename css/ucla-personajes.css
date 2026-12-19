@@ -2733,3 +2733,32 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* ==========================================
+   HUWD · BAÚL Y CRONOLOGÍA
+   Corrección de iconos de cabecera
+   ========================================== */
+
+.huwd-trunk .huwd-trunk__header::after {
+    content: "\f19d";
+    font-family: "Font Awesome 6 Pro",
+                 "Font Awesome 6 Free",
+                 "Font Awesome 7 Pro",
+                 "Font Awesome 7 Free",
+                 "FontAwesome" !important;
+    font-weight: 900 !important;
+    font-style: normal !important;
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* Icono específico de la cronología personal */
+
+.huwd-trunk:has(> .huwd-trunk__month)
+.huwd-trunk__header::after {
+    content: "\f073";
+}
