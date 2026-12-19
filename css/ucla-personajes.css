@@ -650,38 +650,580 @@
    HUWD · BAÚL DE PERSONAJE
    Portada, relaciones y cronología
    ========================================== */
+/* ==========================================
+   HUWD · BAÚL DE PERSONAJE
+   UCLA · Campus Personal Record
+========================================== */
+
 .huwd-trunk {
     --trunk-accent: var(--campus-post-group, var(--season-primary));
-    --trunk-soft: color-mix(in srgb, var(--trunk-accent) 10%, var(--campus-surface));
-    --trunk-ink: var(--campus-post-ink, #191919);
-    width: 100%; max-width: 800px; margin: 0 auto; padding: 18px;
-    box-sizing: border-box; border: 1px solid var(--campus-border);
-    border-radius: 12px; background: var(--campus-surface);
-    color: var(--campus-text); font: 12px/1.65 var(--campus-body-font);
+    --trunk-ink: var(--campus-post-ink, var(--campus-contrast));
+    --trunk-soft: color-mix(
+        in srgb,
+        var(--trunk-accent) 9%,
+        var(--campus-surface)
+    );
+
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0;
+
+    box-sizing: border-box;
+    border: 1px solid var(--campus-border);
+    border-radius: 12px;
+
+    background: var(--campus-surface);
+    color: var(--campus-text);
+
+    font: 12px/1.65 var(--campus-body-font);
 }
-.huwd-trunk *, .huwd-trunk *::before, .huwd-trunk *::after { box-sizing: border-box; }
-.huwd-trunk__header { padding: 18px 20px; margin-bottom: 16px; border-radius: 9px; background: var(--trunk-accent); color: var(--trunk-ink); }
-.huwd-trunk__eyebrow { display: block; font: 700 9px var(--campus-mono-font); letter-spacing: 1.5px; text-transform: uppercase; }
-.huwd-trunk__title { margin: 4px 0; font: 400 clamp(28px,5vw,43px)/1.25 var(--campus-title-font); color: inherit; }
-.huwd-trunk__subtitle { font: 10px/1.5 var(--campus-mono-font); }
-.huwd-trunk__profile { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 16px; align-items: stretch; margin-bottom: 16px; }
-.huwd-trunk__photo { width: 250px; height: 300px; overflow: hidden; border: 3px solid var(--trunk-accent); border-radius: 9px; background: var(--trunk-soft); }
-.huwd-trunk__photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
-.huwd-trunk__profile-content { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-.huwd-trunk__facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-.huwd-trunk__fact { padding: 10px 12px; min-width: 0; border: 1px solid var(--campus-border); border-radius: 6px; background: var(--trunk-soft); }
-.huwd-trunk__fact small { display: block; margin-bottom: 3px; color: var(--campus-muted); font: 700 9px var(--campus-mono-font); text-transform: uppercase; }
-.huwd-trunk__fact strong { color: var(--campus-text); font-size: 11px; overflow-wrap: anywhere; }
-.huwd-trunk__bio { flex: 1; padding: 12px; border-left: 3px solid var(--trunk-accent); background: var(--trunk-soft); border-radius: 5px; }
-.huwd-trunk__bio p, .huwd-trunk__description p { margin: 0 0 8px; }
-.huwd-trunk__bio p:last-child, .huwd-trunk__description p:last-child { margin-bottom: 0; }
-.huwd-trunk__heading { display: flex; align-items: center; gap: 9px; padding: 0 0 9px; margin: 0 0 12px; border-bottom: 1px solid var(--campus-border); color: var(--campus-text); font: 700 13px var(--campus-body-font); }
-.huwd-trunk__number { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; padding: 4px 6px; border-radius: 4px; background: var(--trunk-accent); color: var(--trunk-ink); font: 700 10px var(--campus-mono-font); }
-.huwd-trunk__links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 16px; }
-.huwd-trunk__links a { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 12px; border: 1px solid var(--campus-border); border-radius: 7px; background: var(--trunk-soft); color: var(--campus-text) !important; font: 700 11px var(--campus-body-font); text-decoration: none !important; transition: border-color .2s, transform .2s; }
-.huwd-trunk__links a:hover { border-color: var(--trunk-accent); transform: translateY(-2px); }
-.huwd-trunk__links i { color: var(--trunk-accent); font-size: 16px; width: 20px; text-align: center; flex: 0 0 20px; }
-.huwd-trunk__footer { padding-top: 12px; border-top: 1px solid var(--campus-border); color: var(--campus-muted); font: 700 9px var(--campus-mono-font); text-align: right; letter-spacing: 1px; }
+
+.huwd-trunk *,
+.huwd-trunk *::before,
+.huwd-trunk *::after {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   01 · CABECERA UNIVERSITARIA
+========================================== */
+
+.huwd-trunk__header {
+    position: relative;
+
+    padding: 22px 85px 22px 24px;
+    margin: 0;
+
+    border-radius: 11px 11px 0 0;
+    border-bottom: 4px solid color-mix(
+        in srgb,
+        var(--trunk-accent) 75%,
+        var(--campus-text)
+    );
+
+    background: var(--trunk-accent);
+    color: var(--trunk-ink);
+}
+
+/* Icono universitario decorativo */
+
+.huwd-trunk__header::after {
+    content: "\f19d";
+
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid currentColor;
+    border-radius: 8px;
+
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 23px;
+
+    color: inherit;
+    opacity: .85;
+}
+
+.huwd-trunk__eyebrow {
+    display: block;
+
+    font: 700 9px/1.5 var(--campus-mono-font);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.huwd-trunk__title {
+    margin: 6px 0;
+
+    font: 400 39px/1.2 var(--campus-title-font);
+    color: inherit;
+
+    overflow-wrap: anywhere;
+}
+
+.huwd-trunk__subtitle {
+    display: block;
+
+    font: 9px/1.5 var(--campus-mono-font);
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+
+/* ==========================================
+   02 · IDENTIFICACIÓN DEL PERSONAJE
+========================================== */
+
+.huwd-trunk__profile {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+
+    gap: 14px;
+    align-items: stretch;
+
+    height: 300px;
+    max-height: 300px;
+
+    margin: 16px;
+    min-width: 0;
+}
+
+
+/* FOTOGRAFÍA */
+
+.huwd-trunk__photo {
+    position: relative;
+
+    width: 250px;
+    height: 300px;
+
+    padding: 5px 5px 25px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--trunk-accent);
+    border-radius: 6px;
+
+    background: var(--trunk-accent);
+}
+
+.huwd-trunk__photo img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 0;
+    border-radius: 2px;
+}
+
+.huwd-trunk__photo::after {
+    content: "UCLA · CAMPUS MEMBER";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 25px;
+
+    color: var(--trunk-ink);
+
+    font: 700 9px var(--campus-mono-font);
+    letter-spacing: 1.5px;
+}
+
+
+/* ==========================================
+   03 · DATOS PERSONALES
+========================================== */
+
+.huwd-trunk__profile-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    height: 300px;
+    max-height: 300px;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+.huwd-trunk__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 45px);
+
+    gap: 5px;
+
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.huwd-trunk__fact {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 3px;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 5px 9px;
+
+    border: 1px solid var(--campus-border);
+    border-left: 2px solid var(--trunk-accent);
+    border-radius: 3px;
+
+    background: var(--trunk-soft);
+
+    overflow: hidden;
+}
+
+.huwd-trunk__fact small {
+    display: block;
+
+    margin: 0;
+
+    color: var(--campus-muted);
+
+    font: 700 8px/1.2 var(--campus-mono-font);
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.huwd-trunk__fact strong {
+    display: block;
+
+    color: var(--campus-text) !important;
+
+    font: 700 10px/1.3 var(--campus-body-font);
+
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+
+/* ==========================================
+   04 · DESCRIPCIÓN CON SCROLL
+========================================== */
+
+.huwd-trunk__bio {
+    flex: 1 1 0;
+
+    min-height: 0;
+    min-width: 0;
+
+    padding: 10px 12px;
+
+    border: 1px solid var(--campus-border);
+    border-left: 3px solid var(--trunk-accent);
+    border-radius: 4px;
+
+    background: var(--trunk-soft);
+    color: var(--campus-text);
+
+    font: 10px/1.8 Verdana, Geneva, sans-serif;
+    text-align: justify;
+
+    overflow-y: auto !important;
+    overflow-x: hidden;
+
+    overflow-wrap: anywhere;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--trunk-accent) transparent;
+}
+
+.huwd-trunk__bio::before {
+    content: "ABOUT ME / PERSONAL INFORMATION";
+
+    display: block;
+
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+
+    border-bottom: 1px dashed var(--campus-border);
+
+    color: var(--campus-muted);
+
+    font: 700 8px/1.4 var(--campus-mono-font);
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+.huwd-trunk__bio p,
+.huwd-trunk__description p {
+    margin: 0 0 8px;
+}
+
+.huwd-trunk__bio p:last-child,
+.huwd-trunk__description p:last-child {
+    margin-bottom: 0;
+}
+
+.huwd-trunk__bio::-webkit-scrollbar {
+    width: 4px;
+}
+
+.huwd-trunk__bio::-webkit-scrollbar-thumb {
+    background: var(--trunk-accent);
+    border-radius: 5px;
+}
+
+.huwd-trunk__bio::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* ==========================================
+   05 · DIRECTORIO UNIVERSITARIO
+========================================== */
+
+.huwd-trunk__heading {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 18px 16px 10px;
+    padding: 0;
+
+    border: 0;
+
+    color: var(--campus-muted);
+
+    font: 700 9px var(--campus-mono-font);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Línea decorativa junto al encabezado */
+
+.huwd-trunk__heading::after {
+    content: "";
+
+    flex: 1;
+    height: 1px;
+
+    background: var(--campus-border);
+}
+
+.huwd-trunk__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 25px;
+    height: 22px;
+
+    padding: 0 5px;
+
+    border: 1px solid var(--trunk-accent);
+    border-radius: 3px;
+
+    background: var(--trunk-soft);
+    color: var(--campus-text);
+
+    font: 700 9px var(--campus-mono-font);
+}
+
+
+/* ==========================================
+   06 · NAVEGACIÓN POR ICONOS
+========================================== */
+
+.huwd-trunk__links {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 7px;
+
+    margin: 0 16px 18px;
+
+    overflow: visible;
+}
+
+.huwd-trunk__links a {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 44px;
+    min-width: 0;
+
+    padding: 0;
+
+    border: 1px solid var(--campus-border);
+    border-radius: 6px;
+
+    background: var(--trunk-soft);
+
+    color: var(--trunk-accent) !important;
+    text-decoration: none !important;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        transform .2s ease,
+        border-color .2s ease;
+}
+
+.huwd-trunk__links a i {
+    display: block;
+
+    width: auto;
+    flex: none;
+
+    font-size: 17px;
+    text-align: center;
+
+    color: inherit !important;
+}
+
+.huwd-trunk__links a:hover,
+.huwd-trunk__links a:focus-visible {
+    transform: translateY(-3px);
+
+    background: var(--trunk-accent);
+    border-color: var(--trunk-accent);
+
+    color: var(--trunk-ink) !important;
+}
+
+
+/* NOMBRE DEL ENLACE AL PASAR EL RATÓN */
+
+.huwd-trunk__links a span {
+    position: absolute;
+
+    bottom: calc(100% + 9px);
+    left: 50%;
+
+    transform: translate(-50%, 4px);
+
+    width: max-content;
+    max-width: 150px;
+
+    padding: 6px 9px;
+
+    border-radius: 4px;
+
+    background: var(--trunk-accent);
+    color: var(--trunk-ink) !important;
+
+    font: 700 9px/1.4 var(--campus-mono-font);
+    letter-spacing: .4px;
+    text-align: center;
+    text-transform: uppercase;
+
+    opacity: 0;
+    pointer-events: none;
+
+    z-index: 20;
+
+    transition: opacity .2s, transform .2s;
+}
+
+.huwd-trunk__links a span::after {
+    content: "";
+
+    position: absolute;
+
+    top: 100%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border: 5px solid transparent;
+    border-top-color: var(--trunk-accent);
+}
+
+.huwd-trunk__links a:hover span,
+.huwd-trunk__links a:focus-visible span {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+
+/* ==========================================
+   07 · PIE DE CREDENCIAL
+========================================== */
+
+.huwd-trunk__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 46px;
+
+    padding: 10px 16px;
+
+    border-top: 1px solid var(--campus-border);
+    border-radius: 0 0 11px 11px;
+
+    background: var(--trunk-soft);
+    color: var(--campus-muted);
+
+    font: 700 8px/1.5 var(--campus-mono-font);
+    letter-spacing: 1px;
+    text-align: right;
+}
+
+/* Código de barras decorativo */
+
+.huwd-trunk__footer::before {
+    content: "";
+
+    display: block;
+
+    flex: 0 0 100px;
+
+    width: 100px;
+    height: 24px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        var(--campus-text) 0 1px,
+        transparent 1px 3px,
+        var(--campus-text) 3px 6px,
+        transparent 6px 8px,
+        var(--campus-text) 8px 9px,
+        transparent 9px 10px,
+        var(--campus-text) 10px 12px,
+        transparent 12px 15px
+    );
+
+    opacity: .7;
+}
+
+
+/* ==========================================
+   08 · COMPATIBILIDAD CON FOROACTIVO
+========================================== */
+
+.huwd-trunk > br,
+.huwd-trunk__header > br,
+.huwd-trunk__profile > br,
+.huwd-trunk__photo > br,
+.huwd-trunk__profile-content > br,
+.huwd-trunk__facts > br,
+.huwd-trunk__fact > br,
+.huwd-trunk__heading > br,
+.huwd-trunk__links > br,
+.huwd-trunk__links a > br {
+    display: none !important;
+}
 /* RELACIONES */
 .huwd-trunk__relation-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 16px; }
 .huwd-trunk__relation { min-width: 0; padding: 12px; border: 1px solid var(--campus-border); border-radius: 8px; background: var(--campus-surface); }
@@ -1242,8 +1784,6 @@
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
-
-
 
 /* ==========================================
    HUWD · BAÚL DE RELACIONES
