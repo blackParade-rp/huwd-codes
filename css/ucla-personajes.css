@@ -1236,17 +1236,420 @@
 .huwd-trunk__relation-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
 .huwd-trunk__relation-actions a, .huwd-trunk__role-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid var(--trunk-accent); border-radius: 5px; color: var(--trunk-accent) !important; font: 700 10px var(--campus-mono-font); text-decoration: none !important; }
 .huwd-trunk__relation-actions a:hover, .huwd-trunk__role-link:hover { background: var(--trunk-soft); }
-/* CRONOLOGÍA */
-.huwd-trunk__month { margin-bottom: 16px; border: 1px solid var(--campus-border); border-radius: 8px; padding: 12px; }
-.huwd-trunk__month-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; padding-bottom: 9px; border-bottom: 1px solid var(--campus-border); color: var(--trunk-accent); font: 700 11px var(--campus-mono-font); text-transform: uppercase; }
-.huwd-trunk__month-count { font: 700 9px var(--campus-mono-font); color: var(--campus-muted); }
-.huwd-trunk__role { display: grid; grid-template-columns: 60px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 10px; margin-top: 6px; border-left: 3px solid var(--trunk-accent); border-radius: 5px; background: var(--trunk-soft); }
-.huwd-trunk__role-date { font: 700 10px var(--campus-mono-font); color: var(--trunk-accent); }
-.huwd-trunk__role-name { min-width: 0; font: 700 11px var(--campus-body-font); color: var(--campus-text); }
-.huwd-trunk__role-meta { display: block; margin-top: 3px; font: 10px var(--campus-body-font); color: var(--campus-muted); }
-.huwd-trunk__role-link { white-space: nowrap; }
-.huwd-trunk__status { display: inline-block; margin-left: 6px; font: 700 9px var(--campus-mono-font); color: var(--campus-muted); }
+/* ==========================================
+   HUWD · CRONOLOGÍA PERSONAL
+   UCLA · Campus Planner
+========================================== */
 
+
+/* ==========================================
+   01 · CABECERA DE LA CRONOLOGÍA
+========================================== */
+
+/* Diferenciar la cronología del baúl personal */
+
+.huwd-trunk:has(> .huwd-trunk__month)
+.huwd-trunk__header::after {
+    content: "\f073";
+}
+
+
+/* ==========================================
+   02 · SEPARADOR DEL AÑO
+========================================== */
+
+.huwd-trunk:has(> .huwd-trunk__month)
+> .huwd-trunk__heading {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 20px 16px 14px;
+    padding: 0;
+
+    border: 0;
+
+    color: var(--trunk-accent);
+
+    font: 700 27px/1.2 var(--campus-mono-font);
+    letter-spacing: 1px;
+}
+
+/* Ocultar la numeración antigua */
+
+.huwd-trunk:has(> .huwd-trunk__month)
+> .huwd-trunk__heading
+.huwd-trunk__number {
+    display: none;
+}
+
+/* Línea decorativa */
+
+.huwd-trunk:has(> .huwd-trunk__month)
+> .huwd-trunk__heading::after {
+    content: "";
+
+    flex: 1;
+    height: 1px;
+
+    background: var(--campus-border);
+}
+
+/* Pequeña etiqueta universitaria */
+
+.huwd-trunk:has(> .huwd-trunk__month)
+> .huwd-trunk__heading::before {
+    content: "CAMPUS PLANNER";
+
+    order: 2;
+
+    color: var(--campus-muted);
+
+    font: 700 8px/1.4 var(--campus-mono-font);
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   03 · CONTENEDOR MENSUAL
+========================================== */
+
+.huwd-trunk__month {
+    position: relative;
+
+    margin: 0 16px 16px;
+    padding: 0;
+
+    border: 1px solid var(--campus-border);
+    border-radius: 7px;
+
+    background: var(--campus-surface);
+
+    overflow: hidden;
+
+    counter-reset: trunk-roles;
+}
+
+
+/* CABECERA DEL MES */
+
+.huwd-trunk__month-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 10px;
+
+    min-height: 40px;
+
+    margin: 0;
+    padding: 10px 14px;
+
+    border-bottom: 1px solid var(--campus-border);
+
+    background: var(--trunk-soft);
+
+    color: var(--campus-text);
+
+    font: 700 10px/1.4 var(--campus-mono-font);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Icono del mes */
+
+.huwd-trunk__month-title::before {
+    content: "\f133";
+
+    color: var(--trunk-accent);
+
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   04 · CONTADOR AUTOMÁTICO DE ROLES
+========================================== */
+
+/* Ocultar el contador escrito manualmente */
+
+.huwd-trunk__month-count {
+    display: none;
+}
+
+/* Contabilizar cada entrada */
+
+.huwd-trunk__month > .huwd-trunk__role {
+    counter-increment: trunk-roles;
+}
+
+/* Mostrar el contador en la cabecera */
+
+.huwd-trunk__month::after {
+    content: counter(trunk-roles, decimal-leading-zero) " ROLES";
+
+    position: absolute;
+    top: 0;
+    right: 14px;
+
+    display: flex;
+    align-items: center;
+
+    height: 40px;
+
+    color: var(--campus-muted);
+
+    font: 700 9px var(--campus-mono-font);
+    letter-spacing: .5px;
+
+    pointer-events: none;
+}
+
+.huwd-trunk__month-title {
+    padding-right: 90px;
+}
+
+
+/* ==========================================
+   05 · ENTRADAS DE LA AGENDA
+========================================== */
+
+.huwd-trunk__role {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr) 34px;
+
+    align-items: center;
+    gap: 12px;
+
+    min-height: 76px;
+
+    margin: 0 !important;
+    padding: 10px 14px;
+
+    border: 0;
+    border-radius: 0;
+
+    background: var(--campus-surface);
+
+    transition: background .2s ease;
+}
+
+/* Separación entre entradas */
+
+.huwd-trunk__role::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 84px;
+    right: 14px;
+
+    height: 1px;
+
+    background: var(--campus-border);
+}
+
+.huwd-trunk__role:last-of-type::after {
+    display: none;
+}
+
+.huwd-trunk__role:hover {
+    background: var(--trunk-soft);
+}
+
+
+/* ==========================================
+   06 · FECHA ESTILO CALENDARIO
+========================================== */
+
+.huwd-trunk__role-date {
+    display: block;
+
+    width: 58px;
+    height: 56px;
+
+    padding: 7px 13px;
+
+    border: 1px solid var(--trunk-accent);
+    border-radius: 5px;
+
+    background: var(--trunk-accent);
+    color: var(--trunk-ink) !important;
+
+    font: 700 10px/1.1 var(--campus-mono-font);
+    letter-spacing: .5px;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    white-space: normal;
+    overflow-wrap: normal;
+}
+
+/* Destacar los dos números del día */
+
+.huwd-trunk__role-date::first-line {
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: 0;
+}
+
+
+/* ==========================================
+   07 · INFORMACIÓN DEL ROL
+========================================== */
+
+.huwd-trunk__role > div {
+    min-width: 0;
+}
+
+.huwd-trunk__role-name {
+    display: block;
+
+    margin: 0;
+
+    color: var(--campus-text);
+
+    font: 700 11px/1.5 var(--campus-body-font);
+
+    overflow-wrap: anywhere;
+}
+
+.huwd-trunk__role-meta {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--campus-muted);
+
+    font: 10px/1.5 var(--campus-body-font);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   08 · ENLACE AL ROL
+========================================== */
+
+.huwd-trunk__role-link {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid var(--campus-border);
+    border-radius: 5px;
+
+    background: var(--trunk-soft);
+
+    color: var(--campus-text) !important;
+
+    /* Ocultar el texto "Ver rol" */
+
+    font-size: 0 !important;
+    text-decoration: none !important;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+.huwd-trunk__role-link i {
+    margin: 0;
+    padding: 0;
+
+    color: inherit !important;
+
+    font-size: 13px !important;
+}
+
+.huwd-trunk__role-link:hover,
+.huwd-trunk__role-link:focus-visible {
+    border-color: var(--trunk-accent);
+
+    background: var(--trunk-accent);
+
+    color: var(--trunk-ink) !important;
+}
+
+
+/* ==========================================
+   09 · ESTADO DEL ROL
+========================================== */
+
+.huwd-trunk__status {
+    display: inline-block;
+
+    margin-left: 6px;
+    padding: 3px 6px;
+
+    border: 1px solid var(--campus-border);
+    border-radius: 3px;
+
+    background: var(--trunk-soft);
+    color: var(--campus-text);
+
+    font: 700 8px/1.3 var(--campus-mono-font);
+    text-transform: uppercase;
+}
+
+
+/* ==========================================
+   10 · PIE DE LA CRONOLOGÍA
+========================================== */
+
+.huwd-trunk:has(> .huwd-trunk__month)
+> .huwd-trunk__footer::before {
+    content: "\f19d";
+
+    display: block;
+
+    flex: 0 0 auto;
+
+    width: auto;
+    height: auto;
+
+    background: none;
+
+    color: var(--trunk-accent);
+
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 19px;
+
+    opacity: 1;
+}
+
+
+/* ==========================================
+   11 · COMPATIBILIDAD CON FOROACTIVO
+========================================== */
+
+.huwd-trunk > br,
+.huwd-trunk__month > br,
+.huwd-trunk__month-title > br,
+.huwd-trunk__role > br,
+.huwd-trunk__role > div > br,
+.huwd-trunk__role-link > br {
+    display: none !important;
+}
+
+.huwd-trunk__month > .huwd-trunk__role {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
 /* HUWD · REGISTROS INTERNOS DE FRATERNIDADES */
 .huwd-frat {
     --frat: #60D7A9;
@@ -1816,64 +2219,4 @@
   .huwd-trunk__relation-list {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-
-/* ==========================================
-   HUWD · BAÚL / CRONOLOGÍA PERSONAL
-   Eliminar saltos de línea de Foroactivo
-   ========================================== */
-
-/* Ocultar saltos entre los meses */
-.huwd-trunk > br {
-  display: none !important;
-}
-
-/* Ocultar saltos entre los roles */
-.huwd-trunk__month > br {
-  display: none !important;
-}
-
-/* Evitar saltos dentro de cada rol */
-.huwd-trunk__role > br,
-.huwd-trunk__month-title > br {
-  display: none !important;
-}
-
-/* Evitar márgenes adicionales en los roles */
-.huwd-trunk__month > .huwd-trunk__role {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-}
-
-/* Mantener la separación original entre meses */
-.huwd-trunk > .huwd-trunk__month {
-  margin-top: 0;
-}
-
-/* Evitar que los saltos afecten a los enlaces */
-.huwd-trunk__role-link > br {
-  display: none !important;
-}
-
-
-/* ==========================================
-   HUWD · CRONOLOGÍA PERSONAL
-   Separación visible entre roles
-   ========================================== */
-
-/* Separación de 3 px entre bloques consecutivos */
-.huwd-trunk__month > .huwd-trunk__role + .huwd-trunk__role {
-  margin-top: 3px !important;
-}
-
-/* Evitar que otras reglas anulen la separación */
-.huwd-trunk__month > .huwd-trunk__role {
-  margin-bottom: 0 !important;
-  position: relative;
-}
-
-/* Mantener ocultos los saltos de Foroactivo */
-.huwd-trunk__month > br {
-  display: none !important;
 }
