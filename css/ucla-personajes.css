@@ -1,9 +1,10 @@
 
 /* ==========================================
-   HUWD · EXPEDIENTE DE PERSONAJE
+   HUWD · EXPEDIENTE PERSONAL
+   UCLA · OFFICIAL PERSONAL RECORD
    ========================================== */
 
-/* Contenedor y color del grupo */
+/* 01. CONTENEDOR Y VARIABLES */
 
 .huwd-file {
     --huwd-file-color: var(
@@ -11,10 +12,21 @@
         var(--season-primary)
     );
 
+    --huwd-file-ink: var(
+        --campus-post-ink,
+        var(--campus-contrast)
+    );
+
     --huwd-file-soft: color-mix(
         in srgb,
-        var(--huwd-file-color) 10%,
+        var(--huwd-file-color) 8%,
         var(--campus-surface)
+    );
+
+    --huwd-file-line: color-mix(
+        in srgb,
+        var(--huwd-file-color) 25%,
+        var(--campus-border)
     );
 
     width: 100%;
@@ -38,160 +50,436 @@
 }
 
 /* ==========================================
-   01. CABECERA
+   02. CABECERA INSTITUCIONAL
    ========================================== */
 
 .huwd-file__header {
-    margin-bottom: 18px;
-    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+
+    margin: 0;
+    padding: 62px 20px 20px;
+
+    background: var(--huwd-file-soft);
+    border: 1px solid var(--huwd-file-line);
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
+
+    color: var(--campus-text);
+}
+
+/* Barra superior */
+
+.huwd-file__header::before {
+    content: "UCLA · OFFICE OF STUDENT RECORDS";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 42px;
+    padding: 0 45px 0 20px;
+
+    display: flex;
+    align-items: center;
 
     background: var(--huwd-file-color);
-    border-radius: 9px;
-    color: #191919;
+    color: var(--huwd-file-ink);
+
+    font: 700 9px/1.4 var(--campus-mono-font);
+    letter-spacing: 1.5px;
+}
+
+/* Icono de identificación */
+
+.huwd-file__header::after {
+    content: "\f2c2";
+
+    position: absolute;
+    top: 0;
+    right: 18px;
+
+    width: 22px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--huwd-file-ink);
+
+    font-family: "Font Awesome 6 Pro",
+                 "Font Awesome 6 Free",
+                 "Font Awesome 7 Pro",
+                 "Font Awesome 7 Free",
+                 "FontAwesome" !important;
+
+    font-weight: 900 !important;
+    font-style: normal !important;
+    font-size: 15px;
+    line-height: 1;
 }
 
 .huwd-file__eyebrow {
     display: block;
     margin-bottom: 4px;
 
-    font: 700 9px var(--campus-mono-font);
+    color: var(--campus-muted);
+    font: 700 9px/1.4 var(--campus-mono-font);
     letter-spacing: 1.5px;
+    text-transform: uppercase;
 }
 
 .huwd-file__name {
-    font-family: var(--campus-title-font);
-    font-size: clamp(30px, 5vw, 45px);
-    font-weight: 400;
-    line-height: 1.25;
+    margin: 0;
+
+    color: var(--huwd-file-color);
+    font: 400 clamp(30px, 5vw, 45px)/1.25
+          var(--campus-title-font);
+
     text-transform: none;
+    overflow-wrap: anywhere;
 }
 
 .huwd-file__subtitle {
     display: block;
-    margin-top: 4px;
-    font: 10px var(--campus-mono-font);
+    margin-top: 6px;
+
+    color: var(--campus-muted);
+    font: 10px/1.5 var(--campus-mono-font);
 }
 
 /* ==========================================
-   02. IDENTIDAD Y DATOS PERSONALES
+   03. IDENTIFICACIÓN DEL PERSONAJE
    ========================================== */
 
 .huwd-file__identity {
+    position: relative;
+
     display: grid;
     grid-template-columns: 250px minmax(0, 1fr);
-    gap: 16px;
-    align-items: start;
-    margin-bottom: 18px;
+    gap: 12px;
+    align-items: stretch;
+
+    margin: 0 0 18px;
+    padding: 14px 14px 44px;
+
+    background: var(--campus-surface);
+    border: 1px solid var(--huwd-file-line);
+    border-radius: 0 0 9px 9px;
 }
+
+/* Retrato principal */
 
 .huwd-file__portrait {
     width: 250px;
     height: 250px;
+    min-height: 0;
+
     overflow: hidden;
 
-    border: 3px solid var(--huwd-file-color);
-    border-radius: 9px;
-    background: var(--campus-soft);
+    border: 2px solid var(--huwd-file-color);
+    border-radius: 6px;
+    background: var(--huwd-file-soft);
 }
 
 .huwd-file__portrait img {
     display: block;
+
     width: 100%;
     height: 100%;
+    max-width: none;
+
+    margin: 0;
     object-fit: cover;
 }
 
+/* ==========================================
+   04. DATOS PERSONALES
+   Altura total: 250 px
+   ========================================== */
+
 .huwd-file__details {
     display: grid;
+
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-rows: repeat(3, minmax(0, 1fr)) 48px;
+
+    gap: 6px;
+
+    width: 100%;
+    height: 250px;
+    min-height: 0;
+    min-width: 0;
 }
 
 .huwd-file__field {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
     min-width: 0;
-    padding: 10px 12px;
+    min-height: 0;
+    padding: 6px 9px;
 
     background: var(--huwd-file-soft);
-    border: 1px solid var(--campus-border);
-    border-radius: 6px;
+    border: 1px solid var(--huwd-file-line);
+    border-radius: 4px;
+
+    overflow: hidden;
 }
 
-.huwd-file__field span {
+/* Etiqueta */
+
+.huwd-file__field > span {
     display: block;
-    margin-bottom: 3px;
+    flex-shrink: 0;
+
+    margin: 0 0 3px;
 
     color: var(--campus-muted);
-    font: 700 9px var(--campus-mono-font);
+    font: 700 8px/1.2 var(--campus-mono-font);
     text-transform: uppercase;
 }
 
-.huwd-file__field strong {
-    display: block;
-    color: var(--campus-text);
-    font: 700 11px/1.4 var(--campus-body-font);
-    overflow-wrap: anywhere;
-}
+/* Valor */
 
-.huwd-file__field--full {
-    grid-column: 1 / -1;
-    border-left: 3px solid var(--huwd-file-color);
+.huwd-file__field > strong {
+    display: block;
+
+    min-width: 0;
+    min-height: 0;
+
+    color: var(--campus-text);
+    font: 700 10px/1.35 var(--campus-body-font);
+
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--huwd-file-color) transparent;
 }
 
 /* ==========================================
-   03. APARTADOS
+   05. FACE CLAIM
+   Franja de identificación
+   ========================================== */
+
+.huwd-file__field--full {
+    position: relative;
+
+    grid-column: 1 / -1;
+
+    padding: 6px 68px 6px 10px;
+
+    background: var(--huwd-file-color);
+    border: 0;
+    border-radius: 4px;
+
+    color: var(--huwd-file-ink);
+}
+
+.huwd-file__field--full > span {
+    color: var(--huwd-file-ink);
+    opacity: .8;
+    letter-spacing: 1px;
+}
+
+.huwd-file__field--full > strong {
+    color: var(--huwd-file-ink);
+    font-size: 11px;
+}
+
+/* Código de barras decorativo */
+
+.huwd-file__field--full::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    right: 10px;
+
+    width: 48px;
+    height: 26px;
+
+    transform: translateY(-50%);
+
+    background: repeating-linear-gradient(
+        90deg,
+        var(--huwd-file-ink) 0px,
+        var(--huwd-file-ink) 1px,
+        transparent 1px,
+        transparent 3px,
+        var(--huwd-file-ink) 3px,
+        var(--huwd-file-ink) 5px,
+        transparent 5px,
+        transparent 7px
+    );
+
+    opacity: .85;
+    pointer-events: none;
+}
+
+/* ==========================================
+   06. FRANJA INFERIOR DE IDENTIFICACIÓN
+   ========================================== */
+
+.huwd-file__identity::after {
+    content: "OFFICIAL PERSONAL RECORD · UCLA";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 30px;
+    padding: 0 14px 0 36px;
+
+    display: flex;
+    align-items: center;
+
+    background: var(--huwd-file-soft);
+    border-top: 1px solid var(--huwd-file-line);
+    border-radius: 0 0 8px 8px;
+
+    color: var(--campus-text);
+    font: 700 8px/1.4 var(--campus-mono-font);
+    letter-spacing: 1.2px;
+}
+
+.huwd-file__identity::before {
+    content: "\f3ed";
+
+    position: absolute;
+    bottom: 0;
+    left: 14px;
+    z-index: 1;
+
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+
+    color: var(--huwd-file-color);
+
+    font-family: "Font Awesome 6 Pro",
+                 "Font Awesome 6 Free",
+                 "Font Awesome 7 Pro",
+                 "Font Awesome 7 Free",
+                 "FontAwesome" !important;
+
+    font-weight: 900 !important;
+    font-style: normal !important;
+    font-size: 11px;
+}
+
+/* ==========================================
+   07. APARTADOS DEL EXPEDIENTE
    ========================================== */
 
 .huwd-file__section {
     min-width: 0;
-    margin-bottom: 16px;
-    padding: 16px;
+    margin: 0 0 16px;
+    padding: 0;
 
     background: var(--campus-surface);
-    border: 1px solid var(--campus-border);
-    border-radius: 9px;
+    border: 1px solid var(--huwd-file-line);
+    border-radius: 7px;
+
+    overflow: hidden;
 }
 
+/* Cabecera de apartado */
+
 .huwd-file__section-heading {
+    position: relative;
+
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 12px;
-    padding-bottom: 9px;
 
-    border-bottom: 1px solid var(--campus-border);
+    margin: 0;
+    padding: 12px 35px 12px 12px;
+
+    background: var(--huwd-file-soft);
+    border-bottom: 1px solid var(--huwd-file-line);
 }
+
+/* Numeración */
 
 .huwd-file__section-heading > span {
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    min-width: 27px;
-    height: 22px;
-    padding: 0 5px;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 25px;
 
     background: var(--huwd-file-color);
-    color: #191919;
+    color: var(--huwd-file-ink);
     border-radius: 4px;
 
-    font: 700 10px var(--campus-mono-font);
+    font: 700 10px/1 var(--campus-mono-font);
 }
+
+/* Título del apartado */
 
 .huwd-file__section-heading h3 {
     margin: 0;
     padding: 0;
 
-    color: var(--campus-text);
-    font: 700 13px var(--campus-body-font);
-    border: 0;
     background: none;
+    border: 0;
+
+    color: var(--campus-text);
+    font: 700 11px/1.5 var(--campus-body-font);
+    text-transform: none;
 }
+
+/* Iconos de los apartados */
+
+.huwd-file__section-heading::after {
+    content: "\f02d";
+
+    position: absolute;
+    right: 14px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--huwd-file-color);
+
+    font-family: "Font Awesome 6 Pro",
+                 "Font Awesome 6 Free",
+                 "Font Awesome 7 Pro",
+                 "Font Awesome 7 Free",
+                 "FontAwesome" !important;
+
+    font-weight: 900 !important;
+    font-style: normal !important;
+    font-size: 14px;
+}
+
+.huwd-file__extras
+.huwd-file__section-heading::after {
+    content: "\f0ca";
+}
+
+/* ==========================================
+   08. HISTORIA Y TEXTO
+   ========================================== */
 
 .huwd-file__story,
 .huwd-file__extra-text {
+    padding: 18px;
+
     color: var(--campus-text);
-    font: 12px/1.8 var(--campus-body-font);
+    font: 11px/1.8 Verdana, Geneva, sans-serif;
+
     text-align: justify;
+    overflow-wrap: anywhere;
 }
 
 .huwd-file__story p,
@@ -205,114 +493,137 @@
 }
 
 /* ==========================================
-   04. DATOS EXTRA E IMAGEN SECUNDARIA
+   09. DATOS EXTRA E IMAGEN SECUNDARIA
+   Altura total: 300 px
    ========================================== */
 
 .huwd-file__extras {
     display: grid;
+
     grid-template-columns: minmax(0, 1fr) 250px;
-    gap: 16px;
+    grid-template-rows: 300px;
+
+    gap: 12px;
     align-items: stretch;
-}
 
-.huwd-file__extras .huwd-file__section {
-    margin-bottom: 0;
-}
-
-.huwd-file__secondary-image {
-    width: 250px;
     height: 300px;
-    overflow: hidden;
-
-    border: 3px solid var(--huwd-file-color);
-    border-radius: 9px;
-    background: var(--campus-soft);
+    min-height: 0;
 }
 
-.huwd-file__secondary-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+/* Apartado de datos extra */
 
-/* ==========================================
-   05. PIE DE EXPEDIENTE
-   ========================================== */
-
-.huwd-file__footer {
-    margin-top: 16px;
-    padding-top: 12px;
-
-    border-top: 1px solid var(--campus-border);
-    color: var(--campus-muted);
-
-    font: 700 9px var(--campus-mono-font);
-    letter-spacing: 1px;
-    text-align: right;
-}
-
-/* ==========================================
-   HUWD · EXPEDIENTE PERSONAL
-   DATOS EXTRA CON ALTURA FIJA Y SCROLL
-   ========================================== */
-
-/* Ambas columnas mantienen la misma altura */
-.huwd-file__extras {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 250px;
-    gap: 16px;
-    align-items: stretch;
-}
-
-/* Recuadro de datos extra */
 .huwd-file__extras > .huwd-file__section {
     display: flex;
     flex-direction: column;
+
     height: 300px;
     min-height: 0;
     min-width: 0;
-    margin-bottom: 0;
+
+    margin: 0;
     overflow: hidden;
 }
 
-/* Cabecera siempre visible */
-.huwd-file__extras .huwd-file__section-heading {
+/* Mantener la cabecera visible */
+
+.huwd-file__extras
+.huwd-file__section-heading {
     flex: 0 0 auto;
 }
 
-/* Solo el texto tiene scroll */
-.huwd-file__extras .huwd-file__extra-text {
+/* Texto con desplazamiento vertical */
+
+.huwd-file__extras
+.huwd-file__extra-text {
     flex: 1 1 auto;
+
     min-height: 0;
+    min-width: 0;
+
+    margin: 12px;
+    padding: 2px 8px 2px 2px;
+
     overflow-y: auto;
     overflow-x: hidden;
-    padding-right: 8px;
 
     scrollbar-width: thin;
     scrollbar-color: var(--huwd-file-color) transparent;
 }
 
 /* Scroll personalizado */
-.huwd-file__extras .huwd-file__extra-text::-webkit-scrollbar {
-    width: 5px;
+
+.huwd-file__extra-text::-webkit-scrollbar,
+.huwd-file__field > strong::-webkit-scrollbar {
+    width: 4px;
 }
 
-.huwd-file__extras .huwd-file__extra-text::-webkit-scrollbar-thumb {
+.huwd-file__extra-text::-webkit-scrollbar-thumb,
+.huwd-file__field > strong::-webkit-scrollbar-thumb {
     background: var(--huwd-file-color);
     border-radius: 10px;
 }
 
-.huwd-file__extras .huwd-file__extra-text::-webkit-scrollbar-track {
+.huwd-file__extra-text::-webkit-scrollbar-track,
+.huwd-file__field > strong::-webkit-scrollbar-track {
     background: transparent;
 }
 
-/* Imagen lateral */
+/* Imagen secundaria */
+
 .huwd-file__secondary-image {
     width: 250px;
     height: 300px;
+
+    overflow: hidden;
+
+    background: var(--huwd-file-soft);
+    border: 2px solid var(--huwd-file-color);
+    border-radius: 7px;
 }
 
+.huwd-file__secondary-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    max-width: none;
+
+    margin: 0;
+    object-fit: cover;
+}
+
+/* ==========================================
+   10. PIE DEL EXPEDIENTE
+   ========================================== */
+
+.huwd-file__footer {
+    margin-top: 16px;
+    padding: 12px 0 0;
+
+    border-top: 1px solid var(--huwd-file-line);
+
+    color: var(--campus-muted);
+    font: 700 9px/1.5 var(--campus-mono-font);
+    letter-spacing: 1.2px;
+    text-align: right;
+}
+
+/* ==========================================
+   11. COMPATIBILIDAD CON FOROACTIVO
+   ========================================== */
+
+.huwd-file > br,
+.huwd-file__header > br,
+.huwd-file__identity > br,
+.huwd-file__portrait > br,
+.huwd-file__details > br,
+.huwd-file__field > br,
+.huwd-file__section > br,
+.huwd-file__section-heading > br,
+.huwd-file__extras > br,
+.huwd-file__secondary-image > br {
+    display: none !important;
+}
 /* ==========================================
    HUWD · EXPEDIENTE ACADÉMICO
    UCLA · Official Student Record
