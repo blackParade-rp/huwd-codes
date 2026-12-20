@@ -3402,3 +3402,31 @@ body#modernbb .huwd-trunk:has(.huwd-trunk__month)
     font-weight: 900 !important;
     font-style: normal !important;
 }
+/* ==========================================
+   HUWD · CRONOLOGÍA
+   Corrección de iconos decorativos
+   ========================================== */
+
+/* Icono de los meses */
+.huwd-trunk:has(.huwd-trunk__month)
+.huwd-trunk__month-title::before {
+    content: "\f133" !important;
+    font-family: var(--huwd-chronology-icon-font, "Font Awesome 6 Free") !important;
+    font-weight: 900 !important;
+    font-style: normal !important;
+    font-size: 11px !important;
+    color: var(--trunk-accent);
+    display: inline-block;
+}
+
+/* Icono del pie de la cronología */
+.huwd-trunk:has(.huwd-trunk__month)
+.huwd-trunk__footer::before {
+    content: "\f017" !important;
+    font-family: var(--huwd-chronology-icon-font, "Font Awesome 6 Free") !important;
+    font-weight: 900 !important;
+    font-style: normal !important;
+    font-size: 12px !important;
+    color: var(--trunk-accent);
+    display: inline-block;
+}
